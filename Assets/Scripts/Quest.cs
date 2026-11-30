@@ -17,7 +17,8 @@ public class Quest : ScriptableObject
 
     public void Activate()
     {
-        Instantiate(item, position, Quaternion.identity);
+        GameObject NewItem = Instantiate(item, position, Quaternion.identity).gameObject;
+        NewItem.SetActive(true);
     }
     
 }

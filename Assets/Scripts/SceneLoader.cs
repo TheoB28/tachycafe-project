@@ -1,5 +1,4 @@
 using Unity.Cinemachine;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -79,7 +78,7 @@ public class SceneLoader : MonoBehaviour
                 playerDataHandler.DeactivateCombat();
                 break;
             case "MainMenu":
-                FindAnyObjectByType(typeof(MainMenu)).GetComponent<MainMenu>().Setup(this);
+                //FindAnyObjectByType(typeof(MainMenu)).GetComponent<MainMenu>().Setup(this);
                 break;
         }
     }

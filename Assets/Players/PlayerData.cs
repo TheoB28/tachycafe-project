@@ -1,4 +1,4 @@
-using UnityEditor;
+using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "PlayerData", menuName = "Scriptable Objects/PlayerData")]
@@ -6,7 +6,7 @@ public class PlayerData : ScriptableObject
 {
     [Header("Stats")]
     [SerializeField] public string PlayerName;
-    [SerializeField] public Action[] Actions;
+    [SerializeField] public List<Action> Actions;
     [SerializeField] public int HP;
     [SerializeField] public int FP;
     [SerializeField] public int MaxHP;
@@ -106,7 +106,7 @@ public class PlayerData : ScriptableObject
 
     public void uppdateFriendList(PlayerDataHandler dataHandler)
     {
-        int[] newList = new int[dataHandler.playerData.Length];
+        int[] newList = new int[dataHandler.playerData.Count];
         int i = 0;
         foreach(int level in FriendLevel)
         {

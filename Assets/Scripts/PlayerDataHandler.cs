@@ -1,14 +1,12 @@
-using UnityEditor;
-using UnityEditor.PackageManager.Requests;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerDataHandler : MonoBehaviour
 {
-
-    [SerializeField] public PlayerData[] playerData;
-    [SerializeField] public PlayerCombat[] playerCombat;
-    [SerializeField] public Quest[] Quests;
-    [SerializeField] public Quest[] CompletedQuests;
+    [SerializeField] public List<PlayerData> playerData;
+    [SerializeField] public List<PlayerCombat> playerCombat;
+    [SerializeField] public List<Quest> Quests;
+    [SerializeField] public List<Quest> CompletedQuests;
 
     int tick;
 
@@ -62,7 +60,7 @@ public class PlayerDataHandler : MonoBehaviour
         }
 
 
-        if (d == playerCombat.Length)
+        if (d == playerCombat.Count)
         {
             Debug.Log("GameOver");
         }
@@ -147,7 +145,7 @@ public class PlayerDataHandler : MonoBehaviour
         {
             if (quest == newQuest) { return; }
         }
-        ArrayUtility.Add(ref Quests, newQuest);
+        Quests.Add(newQuest);
         switch (newQuest.type)
         {
             case (Quest.QuestType.fetch):
@@ -158,8 +156,8 @@ public class PlayerDataHandler : MonoBehaviour
 
     public void CompleteQuest(Quest Quest)
     {
-        ArrayUtility.Remove(ref Quests, Quest);
-        ArrayUtility.Add(ref CompletedQuests, Quest);
+        Quests.Remove(Quest);
+        CompletedQuests.Add(Quest);
         Quest.Completed = true;
         foreach(PlayerData playerData in playerData)
         {

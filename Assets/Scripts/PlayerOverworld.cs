@@ -170,7 +170,7 @@ public class PlayerOverworld : MonoBehaviour
 
     public void OpenQuestMenu()
     {
-        if(QuestMenu.gameObject.activeSelf || playerDataHandler.Quests.Length == 0) { return; }
+        if(QuestMenu.gameObject.activeSelf || playerDataHandler.Quests.Count == 0) { return; }
         QuestMenu.gameObject.SetActive(true);
 
         foreach (Quest quest in playerDataHandler.Quests)
@@ -231,7 +231,7 @@ public class PlayerOverworld : MonoBehaviour
         int i = 0;
         foreach(Button button in PlayerButtons)
         {
-            if (i < playerDataHandler.playerData.Length)
+            if (i < playerDataHandler.playerData.Count)
             {
                 button.gameObject.SetActive(true);
                 button.GetComponentInChildren<TextMeshProUGUI>().text = playerDataHandler.playerData[i].PlayerName;

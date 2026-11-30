@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -13,20 +14,20 @@ public class NPC : MonoBehaviour
     [SerializeField] Image portrait;
     [SerializeField] TextMeshProUGUI dialogText;
     [SerializeField] TextMeshProUGUI name;
-    [SerializeField] string[] dialogueLines;
-    [SerializeField] Sprite[] portraits;
+    [SerializeField] List<string> dialogueLines;
+    [SerializeField] List<Sprite> portraits;
     [SerializeField] float TextDelay = 0.1f;
     public int currentLineIndex = 0;
 
     [Header("Quests")]
     [SerializeField] bool hasQuest;
     [SerializeField] Quest quest;
-    [SerializeField] string[] dialogueLinesGive;
-    [SerializeField] string[] dialogueLinesReward;
-    [SerializeField] string[] dialogueLinesAksAboutQuest;
+    [SerializeField] List<string> dialogueLinesGive;
+    [SerializeField] List<string> dialogueLinesReward;
+    [SerializeField] List<string> dialogueLinesAksAboutQuest;
     public bool hasGivenReward;
 
-    public string[] LinesToWrite;
+    public List<string> LinesToWrite;
 
     string currentText;
     bool writing;
@@ -58,7 +59,7 @@ public class NPC : MonoBehaviour
 
     public void NextText()
     {
-        if (writing && currentLineIndex < dialogueLines.Length)
+        if (writing && currentLineIndex < dialogueLines.Count)
         {
             StopAllCoroutines();
 
@@ -66,7 +67,7 @@ public class NPC : MonoBehaviour
             writing = false;
             return;
         }
-        if (currentLineIndex < LinesToWrite.Length - 1)
+        if (currentLineIndex < LinesToWrite.Count - 1)
         {
             StartCoroutine(ShowText());
             animator.Play("bob");
@@ -84,7 +85,7 @@ public class NPC : MonoBehaviour
 
     public void NextPortrait()
     {
-        if(currentLineIndex >= portraits.Length) { return; }
+        if(currentLineIndex >= portraits.Count) { return; }
         portrait.sprite = portraits[currentLineIndex];
     }
 
@@ -108,7 +109,7 @@ public class NPC : MonoBehaviour
 
     IEnumerator ShowText()
     {
-        if(LinesToWrite.Length <= currentLineIndex) {yield break; }
+        if(LinesToWrite.Count <= currentLineIndex) {yield break; }
         writing = true;
         for (int i = 0; i < LinesToWrite[currentLineIndex].Length; i++)
         {

@@ -1,17 +1,17 @@
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
-using UnityEditor;
 using UnityEngine;
 
 public class PlayerCombat : MonoBehaviour
 {
     [Header("Stats")]
-    [SerializeField] public Action[] Actions;
+    [SerializeField] public List<Action> Actions;
     [SerializeField] public int HP;
     [SerializeField] public int FP;
     [SerializeField] public int MaxHP;
     [SerializeField] public int MaxFP;
-    [SerializeField] public Effects[] CurrentEffects;
+    [SerializeField] public List<Effects> CurrentEffects;
     [SerializeField] public TextMeshProUGUI HPText;
     [SerializeField] public TextMeshProUGUI FPText;
     public int[] FriendLevel;
@@ -66,20 +66,20 @@ public class PlayerCombat : MonoBehaviour
 
     }
 
-    public void UseAction(Action action, Effects[] UsersEffects, EnemyCombat enemy)
+    public void UseAction(Action action, List<Effects> UsersEffects, EnemyCombat enemy)
     {  
         //is called by the user to effect the player
         if(action.ActionEffect != null)
         {
             Effects effect = ScriptableObject.CreateInstance<Effects>();
             effect.copyFrom(action.ActionEffect);
-            ArrayUtility.Add(ref CurrentEffects, effect);
+            CurrentEffects.Add(effect);
         }
 
         UpdateEffects();
 
         float ActualDamage = action.GetDamage(enemy);
-        if (CurrentEffects.Length != 0)
+        if (CurrentEffects.Count != 0)
         {
             foreach (var effect in CurrentEffects)
             {
@@ -89,7 +89,7 @@ public class PlayerCombat : MonoBehaviour
             }
         }
 
-        if (UsersEffects.Length != 0)
+        if (UsersEffects.Count != 0)
         {
             foreach (var effect in UsersEffects)
             {
@@ -112,20 +112,20 @@ public class PlayerCombat : MonoBehaviour
         HPText.text = HP.ToString();
     }
 
-    public void UseAction(Action action, Effects[] UsersEffects, PlayerCombat Player)
+    public void UseAction(Action action, List<Effects> UsersEffects, PlayerCombat Player)
     {
         //is called by the user to effect the player
         if (action.ActionEffect != null)
         {
             Effects effect = ScriptableObject.CreateInstance<Effects>();
             effect.copyFrom(action.ActionEffect);
-            ArrayUtility.Add(ref CurrentEffects, effect);
+            CurrentEffects.Add(effect);
         }
 
         UpdateEffects();
 
         float ActualDamage = action.GetDamage(Player);
-        if (CurrentEffects.Length != 0)
+        if (CurrentEffects.Count != 0)
         {
             foreach (var effect in CurrentEffects)
             {
@@ -135,7 +135,7 @@ public class PlayerCombat : MonoBehaviour
             }
         }
 
-        if (UsersEffects.Length != 0)
+        if (UsersEffects.Count != 0)
         {
             foreach (var effect in UsersEffects)
             {

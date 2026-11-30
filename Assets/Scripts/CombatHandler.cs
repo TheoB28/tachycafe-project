@@ -1,7 +1,6 @@
-using System;
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -25,7 +24,7 @@ public class CombatHandler : MonoBehaviour
 
     [Header("Items Tab")]
     [SerializeField] GameObject ItemsTab;
-    [SerializeField] UIItem[] Items;
+    [SerializeField] List<UIItem> Items;
     [SerializeField] TextMeshProUGUI ItemDescription;
 
     [Header("Description Tab")]
@@ -33,7 +32,7 @@ public class CombatHandler : MonoBehaviour
     [SerializeField] TextMeshProUGUI DescriptionText;
 
     [Header("Players")]
-    [SerializeField] PlayerCombat[] players;
+    [SerializeField] List<PlayerCombat> players;
     [SerializeField] int CurrentActionID;
     public int CurrentCharacterID;
     [SerializeField] Material OutlineMaterial;
@@ -41,7 +40,7 @@ public class CombatHandler : MonoBehaviour
     [SerializeField] Effects toutched;
 
     [Header("Enemys")]
-    [SerializeField] public EnemyCombat[] Enemies;
+    [SerializeField] public List<EnemyCombat> Enemies;
 
 
     [Header("Turn")]
@@ -158,7 +157,7 @@ public class CombatHandler : MonoBehaviour
         {
             dex += player.Nimbleness;
         }
-        dex = dex / players.Length;
+        dex = dex / players.Count;
         if (dex >= UnityEngine.Random.Range(0, 100))
         {
             SceneLoader.LoadOverworld();
@@ -169,7 +168,7 @@ public class CombatHandler : MonoBehaviour
         }
     }
 
-    public void SetupPlayers(PlayerCombat[] players)
+    public void SetupPlayers(List<PlayerCombat> players)
     {
         PlayerDataHandler = FindAnyObjectByType<PlayerDataHandler>();
         SceneLoader = FindObjectOfType<SceneLoader>();
@@ -183,13 +182,13 @@ public class CombatHandler : MonoBehaviour
     public void SetupEnemies()
     {
         //adds the data to the enemys and removes the vessels without data
-        EnemyCombat[] NewEnemies = new EnemyCombat[0];
+        List<EnemyCombat> NewEnemies = new List<EnemyCombat> (0);
         if (SceneLoader.Enemies == null) { return; }
         int i = 0;
         foreach (EnemyData enemy in SceneLoader.Enemies)
         {
             Enemies[i].LoadData(SceneLoader.Enemies[i]);
-            ArrayUtility.Add(ref NewEnemies, Enemies[i]);
+            NewEnemies[i] = Enemies[i];
             ExpReward += SceneLoader.Enemies[i].XPReward;
             i++;
         }
@@ -207,7 +206,7 @@ public class CombatHandler : MonoBehaviour
     void SetupPlayerTabs()
     {
         //sets up the UI or the current character
-        if (CurrentCharacterID >= players.Length) { return; }
+        if (CurrentCharacterID >= players.Count) { return; }
         TextMeshProUGUI ButtonText = action1Button.GetComponentInChildren<TextMeshProUGUI>();
         ButtonText.text = players[CurrentCharacterID].Actions[0].name;
         ButtonText = action2Button.GetComponentInChildren<TextMeshProUGUI>();
@@ -217,12 +216,13 @@ public class CombatHandler : MonoBehaviour
         ButtonText = action4Button.GetComponentInChildren<TextMeshProUGUI>();
         ButtonText.text = players[CurrentCharacterID].Actions[3].name;
         PlayerNameText.text = players[CurrentCharacterID].PlayerName;
+
     }
 
     public void ChangeDescription(int ID)
     {
         //Take a wild guess
-        if (CurrentCharacterID >= players.Length) { return; }
+        if (CurrentCharacterID >= players.Count) { return; }
         DescriptionText.text = players[CurrentCharacterID].Actions[ID].Description;
     }
 
@@ -295,7 +295,7 @@ public class CombatHandler : MonoBehaviour
             players[CurrentTargetID].Heal(players[CurrentCharacterID].FriendLevel[CurrentTargetID]);
             Effects effect = ScriptableObject.CreateInstance<Effects>();
             effect.copyFrom(toutched);
-            ArrayUtility.Add(ref players[CurrentTargetID].CurrentEffects, effect);
+            players[CurrentTargetID].CurrentEffects[players[CurrentTargetID].CurrentEffects.Count] = effect;
             ChoosingTarget = false;
             Teamworking = false;
             combatLog(players[CurrentCharacterID].name + " hugs " + players[CurrentTargetID].name);
@@ -315,7 +315,7 @@ public class CombatHandler : MonoBehaviour
                 case Action.PossibleTarget.enemy:
                     if (Input.Get<Vector2>().x > 0)
                     {
-                        if (CurrentTargetID >= Enemies.Length - 1) { return; }
+                        if (CurrentTargetID >= Enemies.Count - 1) { return; }
                         Selector.transform.position = Enemies[CurrentTargetID + 1].transform.position + new Vector3(0, SelectorHeight, 0);
                         CurrentTargetID++;
                     }
@@ -335,7 +335,7 @@ public class CombatHandler : MonoBehaviour
                     }
                     else if (Input.Get<Vector2>().x < 0)
                     {
-                        if (CurrentTargetID >= players.Length - 1) { return; }
+                        if (CurrentTargetID >= players.Count - 1) { return; }
                         Selector.transform.position = players[CurrentTargetID + 1].transform.position + new Vector3(0, SelectorHeight, 0);
                         CurrentTargetID++;
                     }
@@ -352,7 +352,7 @@ public class CombatHandler : MonoBehaviour
             }
             else if (Input.Get<Vector2>().x < 0)
             {
-                if (CurrentTargetID >= players.Length - 1) { return; }
+                if (CurrentTargetID >= players.Count - 1) { return; }
                 Selector.transform.position = players[CurrentTargetID + 1].transform.position + new Vector3(0, SelectorHeight, 0);
                 CurrentTargetID++;
             }
@@ -411,7 +411,7 @@ public class CombatHandler : MonoBehaviour
     IEnumerator StartEnemyTurn()
     {
         //checks win
-        if (Enemies.Length == 0)
+        if (Enemies.Count == 0)
         {
             StopCoroutine(StartEnemyTurn());
         }
@@ -421,7 +421,10 @@ public class CombatHandler : MonoBehaviour
             foreach (var effect in enemy.CurrentEffects)
             {
                 effect.duration--;
-                if (effect.duration <= 0) { ArrayUtility.Remove(ref enemy.CurrentEffects, effect); }
+                if (effect.duration <= 0) 
+                {
+                    enemy.CurrentEffects.Remove(effect); 
+                }
             }
             yield return new WaitForSeconds(1f);
             enemy.UseTurn(players, Enemies);
@@ -460,7 +463,7 @@ public class CombatHandler : MonoBehaviour
             foreach(var effect in player.CurrentEffects)
             {
                 effect.duration--;
-                if (effect.duration <= 0) { ArrayUtility.Remove(ref player.CurrentEffects, effect); }
+                if (effect.duration <= 0) { player.CurrentEffects.Remove(effect); }
             }
         }
         CurrentCharacterID = 0;
@@ -478,9 +481,9 @@ public class CombatHandler : MonoBehaviour
         FightTab.SetActive(false);
         DescriptionTab.SetActive(false);
         CurrentCharacterID++;
-        if (CurrentCharacterID >= players.Length)
+        if (CurrentCharacterID >= players.Count)
         {
-            if (Enemies.Length == 0)
+            if (Enemies.Count == 0)
             {
                 return;
             }
@@ -490,8 +493,10 @@ public class CombatHandler : MonoBehaviour
         else
         {
             EffectActivationPreAction();
-            SetupPlayerTabs();
             FightButton.Select();
+            FightTab.SetActive(false);
+            DescriptionTab.SetActive(false);
+            ItemsTab.SetActive(false);
         }
     }
 
@@ -503,8 +508,8 @@ public class CombatHandler : MonoBehaviour
     public void EnemyDeath(EnemyCombat enemy)
     {
         //takes the enemy out off the arrray an checks win
-        ArrayUtility.Remove(ref Enemies, enemy);
-        if (Enemies.Length == 0)
+        Enemies.Remove(enemy);
+        if (Enemies.Count == 0)
         {
 
             EndCombat();

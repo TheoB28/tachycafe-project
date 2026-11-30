@@ -1,6 +1,5 @@
+using System.Collections.Generic;
 using TMPro;
-using Unity.VisualScripting;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -59,12 +58,12 @@ public class SiteOfDisproportion : MonoBehaviour
 
 
     [Header("UI Navigation")]
-    GameObject[] StatText = new GameObject[0];
+    List<GameObject> StatText = new List<GameObject>(0);
 
     public bool levelingUp, InMainTab, inActionTab, selectingPlayer;
     int selectedStatIndex, currentPlayer, tempSP, currentSelect;
-    int[] orgStats = new int[0];
-    int[] tempStats;
+    List<int> orgStats = new List<int>(0);
+    List<int> tempStats;
 
     PlayerOverworld player;
     PlayerDataHandler playerDataHandler;
@@ -82,14 +81,14 @@ public class SiteOfDisproportion : MonoBehaviour
             canvas.gameObject.SetActive(true);
             playerDataHandler = FindAnyObjectByType<PlayerDataHandler>();
             Setup();
-            ArrayUtility.Clear(ref StatText);
-            ArrayUtility.Add(ref StatText, VitalityText.gameObject);
-            ArrayUtility.Add(ref StatText, MentalityText.gameObject);
-            ArrayUtility.Add(ref StatText, FortitudeText.gameObject);
-            ArrayUtility.Add(ref StatText, PhysicalPowerText.gameObject);
-            ArrayUtility.Add(ref StatText, NimblenessText.gameObject);
-            ArrayUtility.Add(ref StatText, BrillianceText.gameObject);
-            ArrayUtility.Add(ref StatText, HopeText.gameObject);
+            StatText.Clear();
+            StatText.Add(VitalityText.gameObject);
+            StatText.Add(MentalityText.gameObject);
+            StatText.Add(FortitudeText.gameObject);
+            StatText.Add(PhysicalPowerText.gameObject);
+            StatText.Add(NimblenessText.gameObject);
+            StatText.Add(BrillianceText.gameObject);
+            StatText.Add(HopeText.gameObject);
             player.InMenu = true;
             InMainTab = true;
         }     
@@ -103,7 +102,7 @@ public class SiteOfDisproportion : MonoBehaviour
         foreach(UnityEngine.UI.Button button in PlayerButtons)
         {
             text = PlayerButtons[i].GetComponentInChildren<TextMeshProUGUI>();
-            if (i >= playerDataHandler.playerData.Length)
+            if (i >= playerDataHandler.playerData.Count)
             {
                 button.gameObject.SetActive(false);
                 continue;
@@ -132,14 +131,14 @@ public class SiteOfDisproportion : MonoBehaviour
         StatTab.SetActive(true);
         selectedStatIndex = 0;
         tempSP = playerDataHandler.playerData[currentPlayer].SkillPoints;
-        ArrayUtility.Clear(ref orgStats);
-        ArrayUtility.Add(ref orgStats, playerDataHandler.playerData[currentPlayer].Vitality);
-        ArrayUtility.Add(ref orgStats, playerDataHandler.playerData[currentPlayer].Mentality);
-        ArrayUtility.Add(ref orgStats, playerDataHandler.playerData[currentPlayer].Fortitude);
-        ArrayUtility.Add(ref orgStats, playerDataHandler.playerData[currentPlayer].PhysicalPower);
-        ArrayUtility.Add(ref orgStats, playerDataHandler.playerData[currentPlayer].Nimbleness);
-        ArrayUtility.Add(ref orgStats, playerDataHandler.playerData[currentPlayer].Brilliance);
-        ArrayUtility.Add(ref orgStats, playerDataHandler.playerData[currentPlayer].Hope);
+        orgStats.Clear();
+        orgStats.Add(playerDataHandler.playerData[currentPlayer].Vitality);
+        orgStats.Add(playerDataHandler.playerData[currentPlayer].Mentality);
+        orgStats.Add(playerDataHandler.playerData[currentPlayer].Fortitude);
+        orgStats.Add(playerDataHandler.playerData[currentPlayer].PhysicalPower);
+        orgStats.Add(playerDataHandler.playerData[currentPlayer].Nimbleness);
+        orgStats.Add(playerDataHandler.playerData[currentPlayer].Brilliance);
+        orgStats.Add(playerDataHandler.playerData[currentPlayer].Hope);
         tempStats = orgStats;
         LevelText.text = playerDataHandler.playerData[currentPlayer].Level.ToString();
         ExpText.text = playerDataHandler.playerData[currentPlayer].Exp.ToString();
@@ -258,11 +257,11 @@ public class SiteOfDisproportion : MonoBehaviour
 
         moveVector = input.Get<Vector2>().normalized;
   
-        if (levelingUp && input.Get<Vector2>().x > 0 && currentSelect != StatText.Length)
+        if (levelingUp && input.Get<Vector2>().x > 0 && currentSelect != StatText.Count)
         {
             IncreseStat(currentSelect);
         }
-        else if(levelingUp && input.Get<Vector2>().x < 0 && currentSelect != StatText.Length)
+        else if(levelingUp && input.Get<Vector2>().x < 0 && currentSelect != StatText.Count)
         {
             DecreseStat(currentSelect);
         }
@@ -270,11 +269,11 @@ public class SiteOfDisproportion : MonoBehaviour
         {
             currentSelect--;
         }
-        else if (levelingUp && input.Get<Vector2>().y < 0 && currentSelect < StatText.Length -1)
+        else if (levelingUp && input.Get<Vector2>().y < 0 && currentSelect < StatText.Count -1)
         {
             currentSelect++;
         } 
-        else if (levelingUp && input.Get<Vector2>().y < 0 && currentSelect == StatText.Length - 1)
+        else if (levelingUp && input.Get<Vector2>().y < 0 && currentSelect == StatText.Count - 1)
         {
             currentSelect++;
         }

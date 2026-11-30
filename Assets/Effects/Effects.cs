@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.UI;
 
 [CreateAssetMenu(fileName = "Effects", menuName = "Scriptable Objects/Effects")]
 public class Effects : ScriptableObject

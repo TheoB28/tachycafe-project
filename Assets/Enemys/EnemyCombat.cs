@@ -1,8 +1,7 @@
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
-using UnityEditor;
 using UnityEngine;
-using static UnityEditor.Experimental.GraphView.GraphView;
 
 public class EnemyCombat : MonoBehaviour
 {
@@ -16,7 +15,7 @@ public class EnemyCombat : MonoBehaviour
     [SerializeField] int MaxFP;
     [SerializeField] EnemyData.EnemyBehavior Behaviour;
     [SerializeField] TextMeshProUGUI text;
-    [SerializeField] public Effects[] CurrentEffects;
+    [SerializeField] public List<Effects> CurrentEffects;
 
 
     [Header("Stats")]
@@ -53,16 +52,16 @@ public class EnemyCombat : MonoBehaviour
         text.text = HP.ToString();
         gameObject.name = data.name;
     }
-    public void UseAction(Action action, Effects[] PlayerEffects, PlayerCombat playerData)
+    public void UseAction(Action action, List<Effects> PlayerEffects, PlayerCombat playerData)
     {
         if (action.ActionEffect != null)
         {
             Effects effect = action.ActionEffect;
-            ArrayUtility.Add(ref CurrentEffects, effect);
+            CurrentEffects.Add(effect);
         }
 
         float ActualDamage = action.GetDamage(playerData);
-        if (CurrentEffects.Length != 0)
+        if (CurrentEffects.Count != 0)
         {
             foreach (var effect in CurrentEffects)
             {
@@ -72,7 +71,7 @@ public class EnemyCombat : MonoBehaviour
             }
 
         }
-        if (PlayerEffects.Length != 0)
+        if (PlayerEffects.Count != 0)
         {
             foreach (var effect in PlayerEffects)
             {
@@ -100,16 +99,16 @@ public class EnemyCombat : MonoBehaviour
         }
         text.text = HP.ToString();
     }
-    public void UseAction(Action action, Effects[] PlayerEffects, EnemyCombat enemyCombat)
+    public void UseAction(Action action, List<Effects> PlayerEffects, EnemyCombat enemyCombat)
     {
         if (action.ActionEffect != null)
         {
             Effects effect = action.ActionEffect;
-            ArrayUtility.Add(ref CurrentEffects, effect);
+            CurrentEffects.Add(effect);
         }
 
         float ActualDamage = action.GetDamage(enemyCombat);
-        if (CurrentEffects.Length != 0)
+        if (CurrentEffects.Count != 0)
         {
             foreach (var effect in CurrentEffects)
             {
@@ -119,7 +118,7 @@ public class EnemyCombat : MonoBehaviour
             }
 
         }
-        if (PlayerEffects.Length != 0)
+        if (PlayerEffects.Count != 0)
         {
             foreach (var effect in PlayerEffects)
             {
@@ -144,7 +143,7 @@ public class EnemyCombat : MonoBehaviour
         text.text = HP.ToString();
     }
 
-    public void UseTurn(PlayerCombat[] players , EnemyCombat[] enemies)
+    public void UseTurn(List<PlayerCombat> players , List<EnemyCombat> enemies)
     {
         //the enemys turn
 
@@ -157,7 +156,7 @@ public class EnemyCombat : MonoBehaviour
             effect.duration--;
             if(effect.duration <= 0)
             {
-                CurrentEffects = System.Array.FindAll(CurrentEffects, e => e != effect);
+                CurrentEffects.Remove(effect);
             }
         }
 
@@ -190,7 +189,7 @@ public class EnemyCombat : MonoBehaviour
 
     }
 
-    void AggresivAction(PlayerCombat[] players, EnemyCombat[] enemies)
+    void AggresivAction(List<PlayerCombat> players, List<EnemyCombat> enemies)
     {
         foreach (var action in Actions)
         {
@@ -218,12 +217,12 @@ public class EnemyCombat : MonoBehaviour
         }
     }
 
-    void DefensiveAction(PlayerCombat[] players, EnemyCombat[] enemies)
+    void DefensiveAction(List<PlayerCombat> players, List<EnemyCombat> enemies)
     {
         Action ChosenAction = Actions[0];
         PlayerCombat TargetPlayer = players[0];
         EnemyCombat TargetEnemy = enemies[0];
-        TargetPlayer = players[Random.Range(0, players.Length)];
+        TargetPlayer = players[Random.Range(0, players.Count)];
         if (Random.Range(0, 2) == 0)
         {
             foreach (var action in Actions)
@@ -257,7 +256,7 @@ public class EnemyCombat : MonoBehaviour
         }
     }
 
-    void SupportivAction(PlayerCombat[] players, EnemyCombat[] enemies)
+    void SupportivAction(List<PlayerCombat> players, List<EnemyCombat> enemies)
     {
         Action ChosenAction = Actions[0];
         PlayerCombat TargetPlayer = players[0];
