@@ -1,9 +1,9 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class CombatTrigger : MonoBehaviour
 {
-
-    [SerializeField] EnemyData[] enemies;
+    [SerializeField] List<EnemyData> enemies;
 
     SceneLoader sceneLoader;
     private void Start()

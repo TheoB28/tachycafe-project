@@ -86,6 +86,8 @@ public class PlayerData : ScriptableObject
     {
         HP = MaxHP;
         FP = MaxFP;
+        Gender = 10;
+        HasDysphoria = false;
     }
 
     public void UppdateStats()

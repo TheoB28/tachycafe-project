@@ -1,10 +1,11 @@
+using System.Collections.Generic;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class SceneLoader : MonoBehaviour
 {
-    public EnemyData[] Enemies;
+    public List<EnemyData> Enemies;
     [SerializeField] PlayerDataHandler playerDataHandler;
     public bool Incombat, newOScene;
 
@@ -33,7 +34,7 @@ public class SceneLoader : MonoBehaviour
         Camera = FindAnyObjectByType<CinemachineCamera>();
     }
 
-    public void LoadCombatScene(EnemyData[] enemies)
+    public void LoadCombatScene(List<EnemyData> enemies)
     {
         Enemies = enemies;
         SceneManager.LoadScene("CombatScene");

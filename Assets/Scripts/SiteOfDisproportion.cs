@@ -80,6 +80,7 @@ public class SiteOfDisproportion : MonoBehaviour
             eventSystem = FindAnyObjectByType<EventSystem>();
             canvas.gameObject.SetActive(true);
             playerDataHandler = FindAnyObjectByType<PlayerDataHandler>();
+            playerDataHandler.Rest();
             Setup();
             StatText.Clear();
             StatText.Add(VitalityText.gameObject);
