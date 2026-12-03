@@ -49,8 +49,12 @@ public class CombatHandler : MonoBehaviour
     [Header("Turn")]
     [SerializeField] GameObject Selector;
     [SerializeField] float SelectorHeight;
-    int CurrentTargetID;
+    [SerializeField] TextMeshProUGUI HPText;
+    [SerializeField] TextMeshProUGUI FPText;
 
+
+
+    int CurrentTargetID;
     public int ExpReward;
     public bool ChoosingTarget, ChoosingItem;
     public bool PlayerTurn;
@@ -264,12 +268,15 @@ public class CombatHandler : MonoBehaviour
         {
             case Action.PossibleTarget.enemy:
                 Selector.transform.position = Enemies[0].transform.position + new Vector3(0, SelectorHeight, 0);
+                ShowStats(Enemies[0]);
                 break;
             case Action.PossibleTarget.ally:
                 Selector.transform.position = players[0].transform.position + new Vector3(0, SelectorHeight, 0);
+                ShowStats(players[0]);
                 break;
             case Action.PossibleTarget.self:
                 Selector.transform.position = players[CurrentCharacterID].transform.position + new Vector3(0, SelectorHeight, 0);
+                ShowStats(players[CurrentCharacterID]);
                 break;
         }
         if (Teamworking) { Selector.transform.position = players[0].transform.position + new Vector3(0, SelectorHeight, 0); }
@@ -323,26 +330,30 @@ public class CombatHandler : MonoBehaviour
                         if (CurrentTargetID >= Enemies.Count - 1) { return; }
                         Selector.transform.position = Enemies[CurrentTargetID + 1].transform.position + new Vector3(0, SelectorHeight, 0);
                         CurrentTargetID++;
+                        ShowStats(Enemies[CurrentTargetID]);
                     }
                     else if (Input.Get<Vector2>().x < 0)
                     {
                         if (CurrentTargetID == 0) { return; }
                         Selector.transform.position = Enemies[CurrentTargetID - 1].transform.position + new Vector3(0, SelectorHeight, 0);
                         CurrentTargetID--;
+                        ShowStats(Enemies[CurrentTargetID]);
                     }
                     break;
                 case Action.PossibleTarget.ally:
                     if (Input.Get<Vector2>().x > 0)
                     {
-                        if (CurrentTargetID < 0) { return; }
+                        if (CurrentTargetID == 0) { return; }
                         Selector.transform.position = players[CurrentTargetID - 1].transform.position + new Vector3(0, SelectorHeight, 0);
                         CurrentTargetID--;
+                        ShowStats(players[CurrentTargetID]);
                     }
                     else if (Input.Get<Vector2>().x < 0)
                     {
                         if (CurrentTargetID >= players.Count - 1) { return; }
                         Selector.transform.position = players[CurrentTargetID + 1].transform.position + new Vector3(0, SelectorHeight, 0);
                         CurrentTargetID++;
+                        ShowStats(players[CurrentTargetID]);
                     }
                     break;
             }
@@ -362,6 +373,18 @@ public class CombatHandler : MonoBehaviour
                 CurrentTargetID++;
             }
         }
+    }
+
+    void ShowStats(EnemyCombat enemy)
+    {
+        HPText.text = "HP:" + enemy.HP.ToString();
+        FPText.text = "FP:" + enemy.FP.ToString();
+    }
+
+    void ShowStats(PlayerCombat player)
+    {
+        HPText.text = "HP:" + player.HP.ToString();
+        FPText.text = "FP:" + player.FP.ToString();
     }
 
     public void ActivateAction(EnemyCombat Targget)

@@ -79,8 +79,6 @@ public class PlayerDataHandler : MonoBehaviour
             player.FP = playerData[i].FP;
             player.MaxHP = playerData[i].MaxHP;
             player.MaxFP = playerData[i].MaxFP;
-            player.HPText.text = playerData[i].HP.ToString();
-            player.FPText.text = playerData[i].FP.ToString();
             player.FriendLevel = playerData[i].FriendLevel;
 
             player.Vitality = playerData[i].Vitality;

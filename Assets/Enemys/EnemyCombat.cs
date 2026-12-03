@@ -9,12 +9,11 @@ public class EnemyCombat : MonoBehaviour
     public EnemyData Data;
 
     [SerializeField] Action[] Actions;
-    [SerializeField] int HP;
-    [SerializeField] int FP;
+    [SerializeField] public int HP;
+    [SerializeField] public int FP;
     [SerializeField] int MaxHP;
     [SerializeField] int MaxFP;
     [SerializeField] EnemyData.EnemyBehavior Behaviour;
-    [SerializeField] TextMeshProUGUI text;
     [SerializeField] public List<Effects> CurrentEffects;
 
 
@@ -49,7 +48,6 @@ public class EnemyCombat : MonoBehaviour
         HP = Data.HP; FP = Data.FP; MaxHP = Data.MaxHP; MaxFP = Data.MaxFP; Behaviour = Data.Behavior; Actions = Data.Actions;
         Vitality = data.Vitality; Mentality = data.Mentality; Fortitude = data.Fortitude; PhysicalPower = data.PhysicalPower; Nimbleness = data.Nimbleness; Brilliance = data.Brilliance; Hope = data.Hope;
         Animator.Play(data.AnimationClip.name);
-        text.text = HP.ToString();
         gameObject.name = data.name;
     }
     public void UseAction(Action action, List<Effects> PlayerEffects, PlayerCombat playerData)
@@ -78,11 +76,22 @@ public class EnemyCombat : MonoBehaviour
                 ActualDamage = ActualDamage * effect.DamageMultiplier;
             }
         }
-        HP -= (int)ActualDamage;
-        DamageText ndam = Instantiate(DamageText, transform.position, Quaternion.identity);
-        ndam.bounce((int)ActualDamage);
 
-        StartCoroutine(blink());
+        if(action.Heals)
+        {
+            HP += action.GetHeal(playerData);
+            DamageText nHeal = Instantiate(DamageText, transform.position, Quaternion.identity);
+            nHeal.bounce((int)action.GetHeal(playerData), true);
+
+        }
+        else
+        {
+            HP -= (int)ActualDamage;
+            DamageText ndam = Instantiate(DamageText, transform.position, Quaternion.identity);
+            ndam.bounce((int)ActualDamage, action.Heals);
+            StartCoroutine(blink());
+        }
+
 
         if (HP <= 0)
         {
@@ -92,12 +101,12 @@ public class EnemyCombat : MonoBehaviour
             Destroy(gameObject);
         }
 
-        HP += action.GetHeal(playerData);
+
+
         if (HP > MaxHP)
         {
             HP = MaxHP;
         }
-        text.text = HP.ToString();
     }
     public void UseAction(Action action, List<Effects> PlayerEffects, EnemyCombat enemyCombat)
     {
@@ -125,7 +134,23 @@ public class EnemyCombat : MonoBehaviour
                 ActualDamage = ActualDamage * effect.DamageMultiplier;
             }
         }
-        HP -= (int)ActualDamage;
+
+        if(action.Heals)
+        {
+
+            HP += action.GetHeal(enemyCombat);
+            DamageText nHeal = Instantiate(DamageText, transform.position, Quaternion.identity);
+            nHeal.bounce((int)action.GetHeal(enemyCombat), action.Heals);
+
+        }
+        else
+        {
+            HP -= (int)ActualDamage;
+            DamageText ndam = Instantiate(DamageText, transform.position, Quaternion.identity);
+            ndam.bounce((int)ActualDamage, action.Heals);
+            StartCoroutine(blink());
+        }
+
 
         if (HP <= 0)
         {
@@ -135,12 +160,12 @@ public class EnemyCombat : MonoBehaviour
             Destroy(gameObject);
         }
 
-        HP += action.Heal;
+
+
         if (HP > MaxHP)
         {
             HP = MaxHP;
         }
-        text.text = HP.ToString();
     }
 
     public void UseTurn(List<PlayerCombat> players , List<EnemyCombat> enemies)
@@ -272,7 +297,7 @@ public class EnemyCombat : MonoBehaviour
         {
             foreach (var action in Actions)
             {
-                if (action.Heal > ChosenAction.Heal)
+                if (action.GetHeal(this) > ChosenAction.GetHeal(this))
                 {
                     ChosenAction = action;
                 }

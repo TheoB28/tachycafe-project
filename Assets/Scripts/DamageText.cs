@@ -11,10 +11,13 @@ public class DamageText : MonoBehaviour
 
     TextMeshProUGUI textMeshPro;
 
-    public void bounce(int damage)
+
+
+    public void bounce(int damage, bool Heals)
     {
         fullDam = damage;
         textMeshPro = GetComponentInChildren<TextMeshProUGUI>();
+        if (Heals) { textMeshPro.color = Color.yellow; }
         GetComponent<Rigidbody2D>().AddForce(new Vector2(Random.Range(-forceRando.x, forceRando.x), Random.Range(0.5f * forceRando.y, forceRando.y)) * force, ForceMode2D.Impulse);
         GetComponent<Rigidbody2D>().AddTorque(10 * force * Random.Range(-10, 10));
         StartCoroutine(numberUp());

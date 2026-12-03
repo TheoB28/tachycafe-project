@@ -5,8 +5,7 @@ public class Action : ScriptableObject
 {
     public enum PossibleTarget  { self, ally, enemy }
 
-    [SerializeField] public int EnemyDamage;
-    [SerializeField] public int Heal;
+    [SerializeField] public bool Heals = false;
     [SerializeField] public int FPCost;
     [SerializeField] public int Duration;
     [SerializeField] public PossibleTarget Target;
@@ -37,6 +36,12 @@ public class Action : ScriptableObject
     public int GetHeal(PlayerCombat Player)
     {
         int Heal = (int)((VitalityScale * Player.Vitality) + (MentalityScale * Player.Mentality) + (FortitudeScale * Player.Fortitude) + (PhysicalStrengthScale * Player.PhysicalPower) + (NimblenessScale * Player.Nimbleness) + (BrillianceScale * Player.Brilliance) + (HopeScale * Player.Hope));
+        return Heal;
+    }
+
+    public int GetHeal(EnemyCombat Enemy)
+    {
+        int Heal = (int)((VitalityScale * Enemy.Vitality) + (MentalityScale * Enemy.Mentality) + (FortitudeScale * Enemy.Fortitude) + (PhysicalStrengthScale * Enemy.PhysicalPower) + (NimblenessScale * Enemy.Nimbleness) + (BrillianceScale * Enemy.Brilliance) + (HopeScale * Enemy.Hope));
         return Heal;
     }
 

@@ -12,8 +12,6 @@ public class PlayerCombat : MonoBehaviour
     [SerializeField] public int MaxHP;
     [SerializeField] public int MaxFP;
     [SerializeField] public List<Effects> CurrentEffects;
-    [SerializeField] public TextMeshProUGUI HPText;
-    [SerializeField] public TextMeshProUGUI FPText;
     public int[] FriendLevel;
 
     [Header("Level Stats")]
@@ -60,8 +58,6 @@ public class PlayerCombat : MonoBehaviour
     private void Start()
     {
         PlayerDataHandler = GetComponentInParent<PlayerDataHandler>();
-        HPText.text = HP.ToString();
-        FPText.text = FP.ToString();
         Animator.Play(IdleAnimation.name);
 
     }
@@ -97,11 +93,21 @@ public class PlayerCombat : MonoBehaviour
             }
         }
 
-     
-        HP -= (int) ActualDamage;
-        DamageText ndam = Instantiate(DamageText, transform.position, Quaternion.identity);
-        ndam.bounce(((int)ActualDamage));
-        StartCoroutine(blink());
+        if (action.Heals) 
+        {
+            Heal(action.GetHeal(enemy));
+            DamageText nHeal = Instantiate(DamageText, transform.position, Quaternion.identity);
+            nHeal.bounce(action.GetHeal(enemy), action.Heals);
+        }
+        else
+        {
+            HP -= (int)ActualDamage;
+            DamageText ndam = Instantiate(DamageText, transform.position, Quaternion.identity);
+            ndam.bounce(((int)ActualDamage), action.Heals);
+            StartCoroutine(blink());
+        }
+
+
         //hurts the player and clamps the health
         if (HP <= 0)
         {
@@ -109,7 +115,8 @@ public class PlayerCombat : MonoBehaviour
             IsDead = true;
             PlayerDataHandler.UpdateData();
         }
-        HPText.text = HP.ToString();
+
+
     }
 
     public void UseAction(Action action, List<Effects> UsersEffects, PlayerCombat Player)
@@ -144,21 +151,30 @@ public class PlayerCombat : MonoBehaviour
         }
 
         //hurts the player and clamps the health
-        HP -= (int)ActualDamage;
-
-        Heal(action.GetHeal(Player));
-
+        if(action.Heals)
+        {
+            Heal(action.GetHeal(Player));
+            DamageText nHeal = Instantiate(DamageText, transform.position, Quaternion.identity);
+            nHeal.bounce(action.GetHeal(Player), action.Heals);
+        }
+        else
+        {
+            HP -= (int)ActualDamage;
+            DamageText ndam = Instantiate(DamageText, transform.position, Quaternion.identity);
+            ndam.bounce(((int)ActualDamage), action.Heals);
+            StartCoroutine(blink());
+        }
     }
 
     public void UseFP(int amount)
     {
         FP -= amount;
-        FPText.text = FP.ToString();
         PlayerDataHandler.UpdateData();
     }   
 
     public void Heal(int amount)
     {
+        
         HP += amount;
         if (HP <= 0)
         {
@@ -166,10 +182,13 @@ public class PlayerCombat : MonoBehaviour
             IsDead = true;
             PlayerDataHandler.UpdateData();
         }
-        else if (HP > MaxHP)
+        else
+        {
+            IsDead = false;
+        }
+        if (HP > MaxHP)
         {
             HP = MaxHP;
-            HPText.text = HP.ToString();
         }
     }
 

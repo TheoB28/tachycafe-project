@@ -12,7 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58a30df456204394082c855f1de177ac, type: 3}
   m_Name: Heal
   m_EditorClassIdentifier: Assembly-CSharp::Action
-  Damage: 0
-  Heal: 5
+  Heals: 1
+  FPCost: 5
+  Duration: 0
   Target: 1
+  ActionEffect: {fileID: 0}
   Description: Heals one ally
+  VitalityScale: 0
+  MentalityScale: 0
+  FortitudeScale: 0
+  PhysicalStrengthScale: 0
+  NimblenessScale: 0
+  BrillianceScale: 0
+  HopeScale: 5
