@@ -4,12 +4,14 @@ public class AttackingEnemy : MonoBehaviour
 {
 
     [SerializeField] float DetectRadius = 5;
+    [SerializeField] float DespawnRadius = 30;
     [SerializeField] float Speed = 4;
 
     bool FoundPlayer = false;
 
     PlayerOverworld player;
     Rigidbody2D rigidbody;
+    public SpawnArea spawnArea;
 
     private void Awake()
     {
@@ -45,6 +47,11 @@ public class AttackingEnemy : MonoBehaviour
                 FoundPlayer = true;
             }
 
+        }
+        else if(Vector2.Distance(transform.position, player.transform.position) > DespawnRadius)
+        {
+            spawnArea.enemyCount--;
+            Destroy(gameObject);
         }
         else
         {
