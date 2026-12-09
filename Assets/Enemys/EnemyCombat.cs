@@ -50,7 +50,7 @@ public class EnemyCombat : MonoBehaviour
         Animator.Play(data.AnimationClip.name);
         gameObject.name = data.name;
     }
-    public void UseAction(Action action, List<Effects> PlayerEffects, PlayerCombat playerData)
+    public void UseAction(Action action, List<Effects> PlayerEffects, PlayerCombat Player)
     {
         if (action.ActionEffect != null)
         {
@@ -58,7 +58,7 @@ public class EnemyCombat : MonoBehaviour
             CurrentEffects.Add(effect);
         }
 
-        float ActualDamage = action.GetDamage(playerData);
+        float ActualDamage = action.GetDamage(Player);
         if (CurrentEffects.Count != 0)
         {
             foreach (var effect in CurrentEffects)
@@ -77,19 +77,19 @@ public class EnemyCombat : MonoBehaviour
             }
         }
 
-        if(action.Heals)
+        switch (action.type)
         {
-            HP += action.GetHeal(playerData);
-            DamageText nHeal = Instantiate(DamageText, transform.position, Quaternion.identity);
-            nHeal.bounce((int)action.GetHeal(playerData), true);
-
-        }
-        else
-        {
-            HP -= (int)ActualDamage;
-            DamageText ndam = Instantiate(DamageText, transform.position, Quaternion.identity);
-            ndam.bounce((int)ActualDamage, action.Heals);
-            StartCoroutine(blink());
+            case Action.ActionType.damage:
+                HP -= (int)ActualDamage;
+                DamageText ndam = Instantiate(DamageText, transform.position, Quaternion.identity);
+                ndam.bounce(((int)ActualDamage), action.type == Action.ActionType.Heal);
+                StartCoroutine(blink());
+                break;
+            case Action.ActionType.Heal:
+                HP += (action.GetHeal(Player));
+                DamageText nHeal = Instantiate(DamageText, transform.position, Quaternion.identity);
+                nHeal.bounce(action.GetHeal(Player), action.type == Action.ActionType.Heal);
+                break;
         }
 
 
@@ -135,20 +135,19 @@ public class EnemyCombat : MonoBehaviour
             }
         }
 
-        if(action.Heals)
+        switch (action.type)
         {
-
-            HP += action.GetHeal(enemyCombat);
-            DamageText nHeal = Instantiate(DamageText, transform.position, Quaternion.identity);
-            nHeal.bounce((int)action.GetHeal(enemyCombat), action.Heals);
-
-        }
-        else
-        {
-            HP -= (int)ActualDamage;
-            DamageText ndam = Instantiate(DamageText, transform.position, Quaternion.identity);
-            ndam.bounce((int)ActualDamage, action.Heals);
-            StartCoroutine(blink());
+            case Action.ActionType.damage:
+                HP -= (int)ActualDamage;
+                DamageText ndam = Instantiate(DamageText, transform.position, Quaternion.identity);
+                ndam.bounce(((int)ActualDamage), action.type == Action.ActionType.Heal);
+                StartCoroutine(blink());
+                break;
+            case Action.ActionType.Heal:
+                HP += (action.GetHeal(enemyCombat));
+                DamageText nHeal = Instantiate(DamageText, transform.position, Quaternion.identity);
+                nHeal.bounce(action.GetHeal(enemyCombat), action.type == Action.ActionType.Heal);
+                break;
         }
 
 

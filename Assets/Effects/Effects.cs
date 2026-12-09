@@ -14,6 +14,7 @@ public class Effects : ScriptableObject
     [SerializeField] public string effectLog;
     [SerializeField] public ActivationType activation;
 
+    [SerializeField] public string Description;
     public bool DealsDamage;
     [SerializeField] public int damage;
     [SerializeField] public int framesToTick = 60;

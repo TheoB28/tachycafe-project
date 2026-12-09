@@ -16,3 +16,10 @@ MonoBehaviour:
   DamageMultiplier: 1.25
   DamageResistanceMultiplier: 1
   Icon: {fileID: 6177230073030811756, guid: 75054099a2f9c4749bfe7877ca9edd27, type: 3}
+  effectLog: 
+  activation: 0
+  Description: Increse damage by 25%
+  DealsDamage: 0
+  damage: 0
+  framesToTick: 60
+  ActivatesOutOfCombat: 0

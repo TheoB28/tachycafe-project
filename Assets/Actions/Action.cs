@@ -4,8 +4,9 @@ using UnityEngine;
 public class Action : ScriptableObject
 {
     public enum PossibleTarget  { self, ally, enemy }
+    public enum ActionType { damage, Heal, buff }
 
-    [SerializeField] public bool Heals = false;
+    [SerializeField] public ActionType type;
     [SerializeField] public int FPCost;
     [SerializeField] public int Duration;
     [SerializeField] public PossibleTarget Target;

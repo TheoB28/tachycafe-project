@@ -34,6 +34,7 @@ public class CombatHandler : MonoBehaviour
     [SerializeField] GameObject DescriptionTab;
     [SerializeField] TextMeshProUGUI DescriptionText;
 
+
     [Header("Players")]
     [SerializeField] List<PlayerCombat> players;
     [SerializeField] int CurrentActionID;
@@ -51,12 +52,14 @@ public class CombatHandler : MonoBehaviour
     [SerializeField] float SelectorHeight;
     [SerializeField] TextMeshProUGUI HPText;
     [SerializeField] TextMeshProUGUI FPText;
+    [SerializeField] GameObject BuffTab;
+    [SerializeField] TextMeshProUGUI BuffText;
+    [SerializeField] List<Effects> BuffList;
 
-
-
-    int CurrentTargetID;
+    List<GameObject> Everyone = new List<GameObject>(0);
+    int CurrentTargetID, CurrentBuffID;
     public int ExpReward;
-    public bool ChoosingTarget, ChoosingItem;
+    public bool ChoosingTarget, ChoosingItem, Inspecting, ShowingBuffs;
     public bool PlayerTurn;
     public bool Teamworking;
     public bool StopNav;
@@ -261,6 +264,24 @@ public class CombatHandler : MonoBehaviour
         }
     }
 
+    public void StartInspection()
+    {
+        ChoosingTarget = true;
+        Inspecting = true;
+        Everyone.Clear();
+        foreach(PlayerCombat player in players)
+        {
+            Everyone.Add(player.gameObject);
+        }
+        foreach(EnemyCombat enemy in Enemies)
+        {
+            Everyone.Add(enemy.gameObject);
+        }
+        PlaceSelector();
+        eventSystem.SetSelectedGameObject(null);
+        Selector.SetActive(true);
+    }
+
     public void PlaceSelector()
     {
         //activates the selector and puts it on the first possible target
@@ -320,7 +341,7 @@ public class CombatHandler : MonoBehaviour
     {
 
         //moves the selector and selects the target
-        if (ChoosingTarget && !Teamworking)
+        if (ChoosingTarget && !Teamworking && !Inspecting)
         {
             switch (players[CurrentCharacterID].Actions[CurrentActionID].Target)
             {
@@ -365,12 +386,44 @@ public class CombatHandler : MonoBehaviour
                 if (CurrentTargetID == 0) { return; }
                 Selector.transform.position = players[CurrentTargetID - 1].transform.position + new Vector3(0, SelectorHeight, 0);
                 CurrentTargetID--;
+                ShowStats(players[CurrentTargetID]);
             }
             else if (Input.Get<Vector2>().x < 0)
             {
                 if (CurrentTargetID >= players.Count - 1) { return; }
                 Selector.transform.position = players[CurrentTargetID + 1].transform.position + new Vector3(0, SelectorHeight, 0);
                 CurrentTargetID++;
+                ShowStats(players[CurrentTargetID]);
+            }
+        }
+        else if (ChoosingTarget && Inspecting)
+        {
+            if (Input.Get<Vector2>().x > 0)
+            {
+                if (CurrentTargetID == 0) { return; }
+                Selector.transform.position = Everyone[CurrentTargetID - 1].transform.position + new Vector3(0, SelectorHeight, 0);
+                CurrentTargetID--;
+            }
+            else if (Input.Get<Vector2>().x < 0)
+            {
+                if (CurrentTargetID >= Everyone.Count - 1) { return; }
+                Selector.transform.position = Everyone[CurrentTargetID + 1].transform.position + new Vector3(0, SelectorHeight, 0);
+                CurrentTargetID++;
+            }
+            if (Everyone[CurrentTargetID].GetComponent<PlayerCombat>()) { ShowStats(Everyone[CurrentTargetID].GetComponent<PlayerCombat>()); }
+            if (Everyone[CurrentTargetID].GetComponent<EnemyCombat>()) { ShowStats(Everyone[CurrentTargetID].GetComponent<EnemyCombat>()); }
+
+            if (Input.Get<Vector2>().x > 0)
+            {
+                if(CurrentBuffID == 0) { return; }
+                CurrentBuffID--;
+                BuffText.text = BuffList[CurrentBuffID].Description;
+            }
+            else if (Input.Get<Vector2>().x < 0)
+            {
+                if (CurrentBuffID >= BuffList.Count - 1) { return; }
+                CurrentBuffID++;
+                BuffText.text = BuffList[CurrentBuffID].Description;
             }
         }
     }
@@ -379,13 +432,41 @@ public class CombatHandler : MonoBehaviour
     {
         HPText.text = "HP:" + enemy.HP.ToString();
         FPText.text = "FP:" + enemy.FP.ToString();
+        if(enemy.CurrentEffects.Count != 0)
+        {
+            BuffTab.SetActive(true);
+            ShowingBuffs = true;
+            BuffList = enemy.CurrentEffects;
+            BuffText.text = enemy.CurrentEffects[0].Description;
+        }
+        else
+        {
+            BuffTab.SetActive(false);
+            ShowingBuffs = false;
+            BuffList.Clear();
+        }
+
     }
 
     void ShowStats(PlayerCombat player)
     {
         HPText.text = "HP:" + player.HP.ToString();
         FPText.text = "FP:" + player.FP.ToString();
+        if (player.CurrentEffects.Count != 0)
+        {
+            BuffTab.SetActive(true);
+            ShowingBuffs = true;
+            BuffList = player.CurrentEffects;
+            BuffText.text = player.CurrentEffects[0].Description;
+        }
+        else
+        {
+            BuffTab.SetActive(false);
+            ShowingBuffs = false;
+            BuffList.Clear();
+        }
     }
+
 
     public void ActivateAction(EnemyCombat Targget)
     {

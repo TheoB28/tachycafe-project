@@ -93,18 +93,19 @@ public class PlayerCombat : MonoBehaviour
             }
         }
 
-        if (action.Heals) 
+        switch (action.type)
         {
-            Heal(action.GetHeal(enemy));
-            DamageText nHeal = Instantiate(DamageText, transform.position, Quaternion.identity);
-            nHeal.bounce(action.GetHeal(enemy), action.Heals);
-        }
-        else
-        {
-            HP -= (int)ActualDamage;
-            DamageText ndam = Instantiate(DamageText, transform.position, Quaternion.identity);
-            ndam.bounce(((int)ActualDamage), action.Heals);
-            StartCoroutine(blink());
+            case Action.ActionType.damage:
+                HP -= (int)ActualDamage;
+                DamageText ndam = Instantiate(DamageText, transform.position, Quaternion.identity);
+                ndam.bounce(((int)ActualDamage), action.type == Action.ActionType.Heal);
+                StartCoroutine(blink());
+                break;
+            case Action.ActionType.Heal:
+                Heal(action.GetHeal(enemy));
+                DamageText nHeal = Instantiate(DamageText, transform.position, Quaternion.identity);
+                nHeal.bounce(action.GetHeal(enemy), action.type == Action.ActionType.Heal);
+                break;
         }
 
 
@@ -151,18 +152,19 @@ public class PlayerCombat : MonoBehaviour
         }
 
         //hurts the player and clamps the health
-        if(action.Heals)
+        switch (action.type)
         {
-            Heal(action.GetHeal(Player));
-            DamageText nHeal = Instantiate(DamageText, transform.position, Quaternion.identity);
-            nHeal.bounce(action.GetHeal(Player), action.Heals);
-        }
-        else
-        {
-            HP -= (int)ActualDamage;
-            DamageText ndam = Instantiate(DamageText, transform.position, Quaternion.identity);
-            ndam.bounce(((int)ActualDamage), action.Heals);
-            StartCoroutine(blink());
+            case Action.ActionType.damage:
+                HP -= (int)ActualDamage;
+                DamageText ndam = Instantiate(DamageText, transform.position, Quaternion.identity);
+                ndam.bounce(((int)ActualDamage), action.type == Action.ActionType.Heal);
+                StartCoroutine(blink());
+                break;
+            case Action.ActionType.Heal:
+                Heal(action.GetHeal(Player));
+                DamageText nHeal = Instantiate(DamageText, transform.position, Quaternion.identity);
+                nHeal.bounce(action.GetHeal(Player), action.type == Action.ActionType.Heal);
+                break;
         }
     }
 
@@ -209,6 +211,7 @@ public class PlayerCombat : MonoBehaviour
             offset.x += EffectOffset.x;
         }
     }
+
 
     IEnumerator blink()
     {

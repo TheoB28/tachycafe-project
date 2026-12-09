@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58a30df456204394082c855f1de177ac, type: 3}
   m_Name: Heal
   m_EditorClassIdentifier: Assembly-CSharp::Action
-  Heals: 1
+  type: 1
   FPCost: 5
   Duration: 0
   Target: 1
