@@ -31,7 +31,11 @@ public class Effects : ScriptableObject
         Icon = other.Icon;
         effectLog = other.effectLog;
         activation = other.activation;
+        Description = other.Description;
         name = other.name;
+        DealsDamage = other.DealsDamage;
+        damage = other.damage;
+
         
     }
 

@@ -50,11 +50,6 @@ public class PlayerCombat : MonoBehaviour
         SpriteRenderer = GetComponent<SpriteRenderer>();
     }
 
-    private void Update()
-    {
-        UpdateEffects();
-    }
-
     private void Start()
     {
         PlayerDataHandler = GetComponentInParent<PlayerDataHandler>();
@@ -79,7 +74,6 @@ public class PlayerCombat : MonoBehaviour
         {
             foreach (var effect in CurrentEffects)
             {
-                
                 ActualDamage = ActualDamage * effect.DamageResistanceMultiplier * effect.DamageMultiplier;
 
             }
@@ -137,7 +131,6 @@ public class PlayerCombat : MonoBehaviour
         {
             foreach (var effect in CurrentEffects)
             {
-
                 ActualDamage = ActualDamage * effect.DamageResistanceMultiplier * effect.DamageMultiplier;
 
             }
@@ -201,7 +194,7 @@ public class PlayerCombat : MonoBehaviour
         Vector2 offset = Vector2.zero;
         foreach (var effect in CurrentEffects)
         {
-            if((int)(offset.x/ListSize) >= rows) 
+            if ((int)(offset.x/ListSize) >= rows) 
             { 
                 offset.y += EffectOffset.y;
                 offset.x = 0;

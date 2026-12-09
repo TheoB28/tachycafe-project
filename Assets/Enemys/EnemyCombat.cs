@@ -180,6 +180,7 @@ public class EnemyCombat : MonoBehaviour
             effect.duration--;
             if(effect.duration <= 0)
             {
+                Debug.Log("s");
                 CurrentEffects.Remove(effect);
             }
         }
