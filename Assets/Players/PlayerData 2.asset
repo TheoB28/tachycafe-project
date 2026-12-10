@@ -12,33 +12,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f93f9715718bc6c4bb3f8c690d8e423b, type: 3}
   m_Name: PlayerData 2
   m_EditorClassIdentifier: Assembly-CSharp::PlayerData
-  PlayerName: w
+  PlayerName: kit
   Actions:
-  - {fileID: 11400000, guid: 72fffed0d65b2ac4c905facfa1c15735, type: 2}
-  - {fileID: 11400000, guid: 72fffed0d65b2ac4c905facfa1c15735, type: 2}
+  - {fileID: 11400000, guid: cb871c57b397a874997f3bf052ebc0cd, type: 2}
+  - {fileID: 11400000, guid: 2111ab665aece6944a365d4b836ff243, type: 2}
   - {fileID: 11400000, guid: 72fffed0d65b2ac4c905facfa1c15735, type: 2}
   - {fileID: 11400000, guid: 72fffed0d65b2ac4c905facfa1c15735, type: 2}
   HP: 10
-  FP: 32
+  FP: 22
   MaxHP: 10
   MaxFP: 32
   CurrentEffects: []
   LernedActions:
   - {fileID: 11400000, guid: cb871c57b397a874997f3bf052ebc0cd, type: 2}
   - {fileID: 11400000, guid: 72fffed0d65b2ac4c905facfa1c15735, type: 2}
-  - {fileID: 11400000, guid: 72fffed0d65b2ac4c905facfa1c15735, type: 2}
-  - {fileID: 11400000, guid: 72fffed0d65b2ac4c905facfa1c15735, type: 2}
-  - {fileID: 11400000, guid: 72fffed0d65b2ac4c905facfa1c15735, type: 2}
-  - {fileID: 11400000, guid: 72fffed0d65b2ac4c905facfa1c15735, type: 2}
-  - {fileID: 11400000, guid: 72fffed0d65b2ac4c905facfa1c15735, type: 2}
-  - {fileID: 11400000, guid: 72fffed0d65b2ac4c905facfa1c15735, type: 2}
-  - {fileID: 11400000, guid: 72fffed0d65b2ac4c905facfa1c15735, type: 2}
-  - {fileID: 11400000, guid: 72fffed0d65b2ac4c905facfa1c15735, type: 2}
-  - {fileID: 11400000, guid: 72fffed0d65b2ac4c905facfa1c15735, type: 2}
-  - {fileID: 11400000, guid: 72fffed0d65b2ac4c905facfa1c15735, type: 2}
+  - {fileID: 11400000, guid: 2111ab665aece6944a365d4b836ff243, type: 2}
   FriendLevel: 0700000000000000
   Level: 25
-  Exp: 0
+  Exp: 100
   ExpToNextLevel: 127
   SkillPoints: 9
   Vitality: 2
@@ -48,6 +39,17 @@ MonoBehaviour:
   Nimbleness: 0
   Brilliance: 10
   Hope: 0
+  inventory:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   VitalityScale1To20: 5
   VitalityScale20To40: 4
   VitalityScale40To60: 3
@@ -59,6 +61,6 @@ MonoBehaviour:
   MentalityScale60To80: 3
   MentalityScale80To100: 1
   IsDead: 0
-  Gender: 0
+  Gender: 10
   HasDysphoria: 0
   SkipChans: 0

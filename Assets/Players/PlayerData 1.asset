@@ -12,16 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f93f9715718bc6c4bb3f8c690d8e423b, type: 3}
   m_Name: PlayerData 1
   m_EditorClassIdentifier: Assembly-CSharp::PlayerData
-  PlayerName: e
+  PlayerName: shiiiiii
   Actions:
   - {fileID: 11400000, guid: cb871c57b397a874997f3bf052ebc0cd, type: 2}
   - {fileID: 11400000, guid: 2111ab665aece6944a365d4b836ff243, type: 2}
   - {fileID: 11400000, guid: 113ac263df710c048a7e73af9d7011f1, type: 2}
   - {fileID: 11400000, guid: 72fffed0d65b2ac4c905facfa1c15735, type: 2}
-  HP: 0
-  FP: 0
-  MaxHP: 0
-  MaxFP: 0
+  HP: 35
+  FP: 15
+  MaxHP: 35
+  MaxFP: 15
   CurrentEffects: []
   LernedActions:
   - {fileID: 11400000, guid: cb871c57b397a874997f3bf052ebc0cd, type: 2}
@@ -29,14 +29,14 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2111ab665aece6944a365d4b836ff243, type: 2}
   - {fileID: 11400000, guid: 72fffed0d65b2ac4c905facfa1c15735, type: 2}
   FriendLevel: 0000000000000000
-  Level: 13
-  Exp: 63
-  ExpToNextLevel: 67
-  SkillPoints: 0
+  Level: 15
+  Exp: 28
+  ExpToNextLevel: 73
+  SkillPoints: 2
   Vitality: 7
-  Mentality: 0
+  Mentality: 3
   Fortitude: 0
-  PhysicalPower: 23
+  PhysicalPower: 20
   Nimbleness: 0
   Brilliance: 0
   Hope: 0
@@ -62,6 +62,6 @@ MonoBehaviour:
   MentalityScale60To80: 2
   MentalityScale80To100: 1
   IsDead: 0
-  Gender: -850
-  HasDysphoria: 1
+  Gender: 10
+  HasDysphoria: 0
   SkipChans: 0.9988235

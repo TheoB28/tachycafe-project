@@ -38,7 +38,7 @@ public class CombatHandler : MonoBehaviour
     [Header("Players")]
     [SerializeField] List<PlayerCombat> players;
     [SerializeField] int CurrentActionID;
-    public int CurrentCharacterID;
+    public int CurrentCharacterID = 0;
     [SerializeField] Material OutlineMaterial;
     [SerializeField] Material DefaultMaterial;
     [SerializeField] Effects toutched;
@@ -76,6 +76,7 @@ public class CombatHandler : MonoBehaviour
 
     private void Update()
     {
+
         if (!PlayerTurn)
         {
             FightTab.SetActive(false);
@@ -104,6 +105,7 @@ public class CombatHandler : MonoBehaviour
             FightButton.Select();
             Teamworking = false;
             ChoosingTarget = false;
+            Inspecting = false;
             Selector.SetActive(false);
         }
         else if (ChoosingTarget)
@@ -189,7 +191,8 @@ public class CombatHandler : MonoBehaviour
         SetupPlayerTabs();
         FightButton.Select();
         PlayerTurn = true;
-        PlayerNameText.text = players[CurrentCharacterID].PlayerName;
+        Debug.Log(players.Count);
+        PlayerNameText.text = players[0].PlayerName;
     }
 
     public void SetupEnemies()
@@ -458,7 +461,6 @@ public class CombatHandler : MonoBehaviour
         {
             BuffTab.SetActive(false);
             ShowingBuffs = false;
-            BuffList.Clear();
         }
 
 
@@ -479,7 +481,6 @@ public class CombatHandler : MonoBehaviour
         {
             BuffTab.SetActive(false);
             ShowingBuffs = false;
-            BuffList.Clear();
         }
     }
 
@@ -587,7 +588,6 @@ public class CombatHandler : MonoBehaviour
         {
             foreach(var effect in player.CurrentEffects)
             {
-                Debug.Log("s");
                 effect.duration--;
                 if (effect.duration <= 0) { player.CurrentEffects.Remove(effect); }
             }

@@ -39,6 +39,10 @@ public class PlayerDataHandler : MonoBehaviour
         }
     }
 
+    private void Update()
+    {
+        Debug.Log(playerCombat.Count);
+    }
 
     public void UpdateData()
     {
@@ -114,6 +118,12 @@ public class PlayerDataHandler : MonoBehaviour
             player.Animator.Play(player.IdleAnimation.name);
         }
         combatHandler = FindAnyObjectByType<CombatHandler>();
+
+        // No clue how this works but sometimes playercompat gets sent as empty
+        if (playerCombat.Count == 0)
+        {
+            return;
+        }
         combatHandler.SetupPlayers(playerCombat);
     }
 

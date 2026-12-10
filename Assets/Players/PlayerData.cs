@@ -50,6 +50,8 @@ public class PlayerData : ScriptableObject
     public bool HasDysphoria;
     public float SkipChans;
 
+    CombatHandler CombatHandler;
+
     public void ChangeGenderLevel(int change)
     {
         Gender += change;
@@ -75,7 +77,8 @@ public class PlayerData : ScriptableObject
                 SkillPoints++;
                 Exp -= ExpToNextLevel;
                 ExpToNextLevel = (int)5 * Level ^ 2;
-                Debug.Log("Level Up! " + PlayerName + " is now level " + Level);
+                CombatHandler = FindAnyObjectByType<CombatHandler>();
+                CombatHandler?.combatLog(PlayerName + " is now lv " + Level);
             }
 
         }
