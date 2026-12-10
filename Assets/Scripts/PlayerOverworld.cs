@@ -56,6 +56,7 @@ public class PlayerOverworld : MonoBehaviour
         playerDataHandler = FindAnyObjectByType<PlayerDataHandler>();
         baseTextDelay = TextDelay;
         BaseEraseDelay = EraseTime;
+        transform.position = sceneLoader.newPlayerPos;
     }
 
     private void FixedUpdate()

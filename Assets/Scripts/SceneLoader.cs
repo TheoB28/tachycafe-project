@@ -9,7 +9,8 @@ public class SceneLoader : MonoBehaviour
     [SerializeField] PlayerDataHandler playerDataHandler;
     public bool Incombat, newOScene;
 
-    Vector2 newPlayerPos;
+    public Vector2 newPlayerPos;
+    int OldSceneID;
 
     CombatHandler combatHandler;
     PlayerOverworld playerOverworld;
@@ -37,14 +38,15 @@ public class SceneLoader : MonoBehaviour
     public void LoadCombatScene(List<EnemyData> enemies)
     {
         Enemies = enemies;
+        OldSceneID = SceneManager.GetActiveScene().buildIndex;
+        newPlayerPos = playerOverworld.transform.position;
         SceneManager.LoadScene("CombatScene");
-
     }
 
     public void LoadOverworld()
     {
         playerDataHandler?.UpdateData();
-        SceneManager.LoadScene("Overworld");
+        LoadScene(OldSceneID);
     }
 
     public void GoToMainMenu()
@@ -52,18 +54,19 @@ public class SceneLoader : MonoBehaviour
         SceneManager.LoadScene("MainMenu");
     }
 
+
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         if (!playerDataHandler) { playerDataHandler = FindAnyObjectByType<PlayerDataHandler>(); }
-
+        playerOverworld = FindAnyObjectByType<PlayerOverworld>();
+        MainCamera = FindAnyObjectByType<CinemachineBrain>();
+        Camera = FindAnyObjectByType<CinemachineCamera>();
         if (playerOverworld)
         {
             SceneManager.MoveGameObjectToScene(playerOverworld.gameObject, SceneManager.GetActiveScene());
-            playerOverworld.transform.position = newPlayerPos;
             SceneManager.MoveGameObjectToScene(MainCamera.gameObject, SceneManager.GetActiveScene());
             SceneManager.MoveGameObjectToScene(Camera.gameObject, SceneManager.GetActiveScene());
         }
-
 
         switch (scene.name)
         {
@@ -93,5 +96,35 @@ public class SceneLoader : MonoBehaviour
         MainCamera.GetComponent<Camera>().backgroundColor = color;
         DontDestroyOnLoad(Camera);
         SceneManager.LoadScene(sceneName);
+    }
+
+    public void LoadScene(int buildID, Vector2 pos)
+    {
+        newPlayerPos = pos;
+        newOScene = true;
+        if (playerOverworld != null)
+        {
+            DontDestroyOnLoad(playerOverworld);
+            DontDestroyOnLoad(MainCamera);
+            DontDestroyOnLoad(Camera);
+        }
+        SceneManager.LoadScene(buildID);
+    }
+
+    public void LoadScene(int buildID)
+    {
+        newOScene = true;
+        if(playerOverworld != null)
+        {
+            DontDestroyOnLoad(playerOverworld);
+            DontDestroyOnLoad(MainCamera);
+            DontDestroyOnLoad(Camera);
+        }
+        SceneManager.LoadScene(buildID);
+    }
+
+    public int GetSceneID()
+    {
+        return SceneManager.GetActiveScene().buildIndex;
     }
 }

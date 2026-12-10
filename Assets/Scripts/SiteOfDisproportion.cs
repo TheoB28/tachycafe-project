@@ -9,6 +9,8 @@ public class SiteOfDisproportion : MonoBehaviour
 {
 
     [SerializeField] Canvas canvas;
+    [SerializeField] public Vector2 PlayerRespawnPos = Vector2.right;
+
     [Header("Main Tab")]
     [SerializeField] GameObject MainTab;
     [SerializeField] UnityEngine.UI.Button[] PlayerButtons;
@@ -69,6 +71,32 @@ public class SiteOfDisproportion : MonoBehaviour
     PlayerDataHandler playerDataHandler;
     EventSystem eventSystem;
 
+    private void OnCollisionEnter2D(Collision2D other)
+    {
+        if (other.gameObject.CompareTag("Player"))
+        {
+            other.gameObject.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+            player = other.collider.GetComponent<PlayerOverworld>();
+            player.currentSite = this;
+            player.movementInput = Vector2.zero;
+            eventSystem = FindAnyObjectByType<EventSystem>();
+            canvas.gameObject.SetActive(true);
+            playerDataHandler = FindAnyObjectByType<PlayerDataHandler>();
+            playerDataHandler.Rest(this);
+            Setup();
+            StatText.Clear();
+            StatText.Add(VitalityText.gameObject);
+            StatText.Add(MentalityText.gameObject);
+            StatText.Add(FortitudeText.gameObject);
+            StatText.Add(PhysicalPowerText.gameObject);
+            StatText.Add(NimblenessText.gameObject);
+            StatText.Add(BrillianceText.gameObject);
+            StatText.Add(HopeText.gameObject);
+            player.InMenu = true;
+            InMainTab = true;
+        }
+    }
+
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.gameObject.CompareTag("Player"))
@@ -80,7 +108,7 @@ public class SiteOfDisproportion : MonoBehaviour
             eventSystem = FindAnyObjectByType<EventSystem>();
             canvas.gameObject.SetActive(true);
             playerDataHandler = FindAnyObjectByType<PlayerDataHandler>();
-            playerDataHandler.Rest();
+            playerDataHandler.Rest(this);
             Setup();
             StatText.Clear();
             StatText.Add(VitalityText.gameObject);
@@ -237,7 +265,7 @@ public class SiteOfDisproportion : MonoBehaviour
             InMainTab = false;
             player.InMenu = false;
             player.currentSite = null;
-            playerDataHandler.Rest();
+            playerDataHandler.Rest(this);
         }
         else if (changingActions)
         {

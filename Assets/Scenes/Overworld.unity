@@ -4894,6 +4894,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   canvas: {fileID: 1195932386}
+  PlayerRespawnPos: {x: 1.5, y: 0}
   MainTab: {fileID: 1219502738}
   PlayerButtons:
   - {fileID: 879080418}
@@ -4963,7 +4964,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -5594,6 +5595,7 @@ MonoBehaviour:
   - {fileID: 303950753}
   Quests: []
   CompletedQuests: []
+  RespawnPos: {x: 0, y: 0}
 --- !u!4 &454586047
 Transform:
   m_ObjectHideFlags: 0
@@ -51882,7 +51884,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 373493622cf45b847b24b4f3f18c296c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerOverworld
-  moveSpeed: 5
+  moveSpeed: 10
   thoghts: {fileID: 1837221272}
   TextDelay: 0.1
   DisplayTime: 2

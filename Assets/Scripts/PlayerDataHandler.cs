@@ -8,11 +8,15 @@ public class PlayerDataHandler : MonoBehaviour
     [SerializeField] public List<Quest> Quests;
     [SerializeField] public List<Quest> CompletedQuests;
 
+    [Header("Respawn")]
+    public Vector2 RespawnPos = Vector2.zero;
+    int LastSaveSceneID = 1;
+
     int tick;
+
 
     SceneLoader sceneLoader;
     CombatHandler combatHandler;
-
 
     private void Awake()
     {
@@ -39,14 +43,8 @@ public class PlayerDataHandler : MonoBehaviour
         }
     }
 
-    private void Update()
-    {
-        Debug.Log(playerCombat.Count);
-    }
-
     public void UpdateData()
     {
-        int d = 0;
         int i = 0;
         foreach (PlayerCombat player in playerCombat) 
         {
@@ -56,17 +54,7 @@ public class PlayerDataHandler : MonoBehaviour
             playerData[i].MaxFP = player.MaxFP;
             playerData[i].inventory = player.inventory;
             playerData[i].IsDead = player.IsDead;
-            if(playerData[i].IsDead)
-            {
-                d++;
-            }
             i++;
-        }
-
-
-        if (d == playerCombat.Count)
-        {
-            Debug.Log("GameOver");
         }
     }
 
@@ -139,8 +127,32 @@ public class PlayerDataHandler : MonoBehaviour
     {
         foreach(PlayerData player in playerData)
         {
+            player.Rest();          
+        }
+        RespawnPos = FindAnyObjectByType<PlayerOverworld>().transform.position;
+        sceneLoader = FindAnyObjectByType<SceneLoader>();
+        LastSaveSceneID = sceneLoader.GetSceneID();
+    }
+
+    public void Rest(SiteOfDisproportion site)
+    {
+        foreach (PlayerData player in playerData)
+        {
             player.Rest();
         }
+        RespawnPos = site.transform.position + new Vector3(site.PlayerRespawnPos.x, site.PlayerRespawnPos.y);
+        sceneLoader = FindAnyObjectByType<SceneLoader>();
+        LastSaveSceneID = sceneLoader.GetSceneID();
+    }
+
+    public void Respawn()
+    {
+        foreach (PlayerData player in playerData)
+        {
+            player.Rest();
+        }
+        sceneLoader = FindAnyObjectByType<SceneLoader>();
+        sceneLoader.LoadScene(LastSaveSceneID, RespawnPos);
     }
 
     public void AddQuest(Quest newQuest)

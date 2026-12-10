@@ -108,7 +108,8 @@ public class PlayerCombat : MonoBehaviour
         {
             HP = 0;
             IsDead = true;
-            PlayerDataHandler.UpdateData();
+            CombatHandler combatHandler = FindAnyObjectByType<CombatHandler>();
+            combatHandler?.PlayerDeath();
         }
 
 

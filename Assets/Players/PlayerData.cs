@@ -91,11 +91,14 @@ public class PlayerData : ScriptableObject
         FP = MaxFP;
         Gender = 10;
         HasDysphoria = false;
+        PlayerDataHandler playerDataHandler = FindAnyObjectByType<PlayerDataHandler>();
+        playerDataHandler.UpdateCombat();
     }
 
     public void UppdateStats()
     {
-        if (Vitality <= 20) { MaxHP = Vitality * VitalityScale1To20; }
+        if (Vitality == 0) { MaxHP = 1; }
+        else if(Vitality <= 20) { MaxHP = Vitality * VitalityScale1To20; }
         else if(Vitality <= 40) { MaxHP = VitalityScale1To20 * 20 + (Vitality -20) * VitalityScale20To40; }
         else if(Vitality <= 60) { MaxHP = VitalityScale1To20 * 20 + VitalityScale20To40 * 20 + (Vitality -40) * VitalityScale40To60; }
         else if(Vitality <= 80) { MaxHP = VitalityScale1To20 * 20 + VitalityScale20To40 * 20 + VitalityScale40To60 * 20 + (Vitality -60) * VitalityScale60To80; }

@@ -42,6 +42,7 @@ public class CombatHandler : MonoBehaviour
     [SerializeField] Material OutlineMaterial;
     [SerializeField] Material DefaultMaterial;
     [SerializeField] Effects toutched;
+    public int PlayersAlive;
 
     [Header("Enemys")]
     [SerializeField] public List<EnemyCombat> Enemies;
@@ -191,7 +192,6 @@ public class CombatHandler : MonoBehaviour
         SetupPlayerTabs();
         FightButton.Select();
         PlayerTurn = true;
-        Debug.Log(players.Count);
         PlayerNameText.text = players[0].PlayerName;
     }
 
@@ -645,13 +645,37 @@ public class CombatHandler : MonoBehaviour
         }
     }
 
+    public void PlayerDeath()
+    {
+        PlayersAlive = 0;
+        foreach (PlayerCombat player in players)
+        {
+            if (!player.IsDead)
+            {
+                PlayersAlive++;
+            }
+        }
+        if (PlayersAlive <= 0)
+        {
+            StartCoroutine(Loss());
+        }
+    }
+
+    IEnumerator Loss()
+    {
+        combatLog("All combatands fell uncontius");
+        HasWon = true;
+        yield return new WaitForSeconds(endWait);
+        PlayerDataHandler.Respawn();
+    }
+
     IEnumerator EndCombat()
     {
         PlayerDataHandler.giveExp(ExpReward);
         HasWon = true;
         yield return new WaitForSeconds(WaitTime);
         combatLog("Victory, party gaind " + ExpReward + "XP");
-        yield return new WaitForSeconds(endWait);
+
         //PlayerDataHandler.UpdateData();
         SceneLoader.LoadOverworld();
     }
