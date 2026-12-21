@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -7,7 +8,8 @@ using UnityEngine.UI;
 
 public class PlayerOverworld : MonoBehaviour
 {
-    [SerializeField] float moveSpeed = 5f;
+    [SerializeField] public float moveSpeed = 5f;
+    [SerializeField] List<follower> followerList;
 
     [Header("thoughts")]
     [SerializeField] TextMeshProUGUI thoghts;
@@ -43,10 +45,12 @@ public class PlayerOverworld : MonoBehaviour
     EventSystem eventSystem;
     SceneLoader sceneLoader;
     PlayerDataHandler playerDataHandler;
+    Animator animator;
 
     private void Awake()
     {
         Rigidbody = GetComponent<Rigidbody2D>();
+        animator = GetComponent<Animator>();
     }
 
     private void Start()
@@ -81,6 +85,77 @@ public class PlayerOverworld : MonoBehaviour
             lookvector = movementInput;
         }
         Rigidbody.linearVelocity = movementInput * moveSpeed;
+
+
+        animator.SetBool("IsLeft", false);
+        animator.SetBool("IsRight", false);
+        animator.SetBool("IsUp", false);
+        animator.SetBool("IsDown", false);
+
+        foreach (follower follower in followerList)
+        {
+            Animator fAnimator = follower.GetComponent<Animator>();
+            fAnimator.SetBool("IsLeft", false);
+            fAnimator.SetBool("IsRight", false);
+            fAnimator.SetBool("IsUp", false);
+            fAnimator.SetBool("IsDown", false);
+        }
+
+        if (movementInput.x > movementInput.y && movementInput.x > 0 && movementInput.y >= 0)
+        {
+            animator.SetBool("IsRight", true);
+            foreach (follower follower in followerList)
+            {
+                Animator fAnimator = follower.GetComponent<Animator>();
+                fAnimator.SetBool("IsRight", true);
+            }
+        }
+        else if(movementInput.x < movementInput.y && movementInput.x < 0 && movementInput.y <= 0)
+        {
+            animator.SetBool("IsLeft", true);
+            foreach (follower follower in followerList)
+            {
+                Animator fAnimator = follower.GetComponent<Animator>();
+                fAnimator.SetBool("IsLeft", true);
+            }
+        }
+        else if(movementInput.y > movementInput.x && movementInput.x >= 0 && movementInput.y > 0)
+        {
+            animator.SetBool("IsUp", true);
+            foreach (follower follower in followerList)
+            {
+                Animator fAnimator = follower.GetComponent<Animator>();
+                fAnimator.SetBool("IsUp", true);
+            }
+        }
+        else if (movementInput.y < movementInput.x && movementInput.x <= 0 && movementInput.y < 0)
+        {
+            animator.SetBool("IsDown", true);
+            foreach (follower follower in followerList)
+            {
+                Animator fAnimator = follower.GetComponent<Animator>();
+                fAnimator.SetBool("IsDown", true);
+            }
+        }
+        else if(movementInput.x == movementInput.y && movementInput.x > 0 || movementInput.x == -movementInput.y && movementInput.x > 0)
+        {
+            animator.SetBool("IsRight", true);
+            foreach (follower follower in followerList)
+            {
+                Animator fAnimator = follower.GetComponent<Animator>();
+                fAnimator.SetBool("IsRight", true);
+            }
+
+        }
+        else if (movementInput.x == movementInput.y && movementInput.x < 0 || movementInput.x == -movementInput.y && movementInput.x < 0)
+        {
+            animator.SetBool("IsLeft", true);
+            foreach (follower follower in followerList)
+            {
+                Animator fAnimator = follower.GetComponent<Animator>();
+                fAnimator.SetBool("IsLeft", true);
+            }
+        }
     }
 
     void OnCancel()
@@ -141,6 +216,27 @@ public class PlayerOverworld : MonoBehaviour
     void movement()
     {
         Rigidbody.linearVelocity = movementInput * moveSpeed;
+    }
+
+    public void AddCompanion(follower followerPrefab)
+    {
+        playerDataHandler = FindAnyObjectByType<PlayerDataHandler>();
+        //stops them from multiplying every start
+        foreach(follower follower in followerList)
+        {
+            Destroy(follower.gameObject);
+        }
+        followerList.Clear();
+        foreach (PlayerData player in playerDataHandler.playerData)
+        {
+            if(player != playerDataHandler.playerData[0])
+            {
+                follower newFollower = Instantiate(followerPrefab);
+                if(followerList.Count == 0) { newFollower.Target = this.gameObject; }
+                else { newFollower.Target = followerList[followerList.Count - 1].gameObject; }
+                followerList.Add(newFollower);
+            }
+        }
     }
 
     void Pause()

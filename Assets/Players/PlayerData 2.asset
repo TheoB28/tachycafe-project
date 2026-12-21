@@ -64,3 +64,4 @@ MonoBehaviour:
   Gender: 10
   HasDysphoria: 0
   SkipChans: 0
+  Prefab: {fileID: 2950974079567965019, guid: 23e60bd060b704647be507602436ed47, type: 3}

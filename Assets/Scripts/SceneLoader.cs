@@ -66,6 +66,8 @@ public class SceneLoader : MonoBehaviour
             SceneManager.MoveGameObjectToScene(playerOverworld.gameObject, SceneManager.GetActiveScene());
             SceneManager.MoveGameObjectToScene(MainCamera.gameObject, SceneManager.GetActiveScene());
             SceneManager.MoveGameObjectToScene(Camera.gameObject, SceneManager.GetActiveScene());
+
+            playerDataHandler.AddCopmanionsOverworld();
         }
 
         switch (scene.name)

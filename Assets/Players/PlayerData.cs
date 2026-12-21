@@ -50,6 +50,9 @@ public class PlayerData : ScriptableObject
     public bool HasDysphoria;
     public float SkipChans;
 
+    [Header("Animations")]
+    [SerializeField] public follower Prefab;
+
     CombatHandler CombatHandler;
 
     public void ChangeGenderLevel(int change)

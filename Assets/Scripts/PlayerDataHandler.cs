@@ -17,6 +17,7 @@ public class PlayerDataHandler : MonoBehaviour
 
     SceneLoader sceneLoader;
     CombatHandler combatHandler;
+    PlayerOverworld playerOverworld;
 
     private void Awake()
     {
@@ -36,7 +37,6 @@ public class PlayerDataHandler : MonoBehaviour
     private void Start()
     {
         sceneLoader = FindAnyObjectByType<SceneLoader>();
-
         foreach (PlayerData player in playerData)
         {
             player.uppdateFriendList(this);
@@ -183,6 +183,19 @@ public class PlayerDataHandler : MonoBehaviour
         {
             playerData.GiveXP(Quest.XPReward);
         }
+    }
+
+    public void AddCopmanionsOverworld()
+    {
+        playerOverworld = FindAnyObjectByType<PlayerOverworld>();
+        foreach(PlayerData player in playerData)
+        {
+            if(player != playerData[0])
+            {
+                playerOverworld.AddCompanion(player.Prefab);
+            }
+        }
+
     }
 
 }
