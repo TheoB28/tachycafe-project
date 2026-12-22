@@ -285,7 +285,32 @@ public class SiteOfDisproportion : MonoBehaviour
     {
 
         moveVector = input.Get<Vector2>().normalized;
-  
+        switch (eventSystem.currentSelectedGameObject.name.Substring(eventSystem.currentSelectedGameObject.name.Length - 1))
+        {
+            case "0":
+                currentSelect = 0;
+                break;
+            case "1":
+                currentSelect = 1;
+                break;
+            case "2":
+                currentSelect = 2;
+                break;
+            case "3":
+                currentSelect = 3;
+                break;
+            case "4":
+                currentSelect = 4;
+                break;
+            case "5":
+                currentSelect = 5;
+                break;
+            case "6":
+                currentSelect = 6;
+                break;
+        }
+
+
         if (levelingUp && input.Get<Vector2>().x > 0 && currentSelect != StatText.Count)
         {
             IncreseStat(currentSelect);
@@ -293,18 +318,6 @@ public class SiteOfDisproportion : MonoBehaviour
         else if(levelingUp && input.Get<Vector2>().x < 0 && currentSelect != StatText.Count)
         {
             DecreseStat(currentSelect);
-        }
-        if (levelingUp && input.Get<Vector2>().y > 0 && currentSelect > 0)
-        {
-            currentSelect--;
-        }
-        else if (levelingUp && input.Get<Vector2>().y < 0 && currentSelect < StatText.Count -1)
-        {
-            currentSelect++;
-        } 
-        else if (levelingUp && input.Get<Vector2>().y < 0 && currentSelect == StatText.Count - 1)
-        {
-            currentSelect++;
         }
     }
 
