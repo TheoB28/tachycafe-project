@@ -6425,7 +6425,7 @@ GameObject:
   - component: {fileID: 560522667}
   - component: {fileID: 560522669}
   m_Layer: 5
-  m_Name: Fortitude Text
+  m_Name: Fortitude Text 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -24364,7 +24364,7 @@ GameObject:
   - component: {fileID: 690977800}
   - component: {fileID: 690977802}
   m_Layer: 5
-  m_Name: Mentality Text
+  m_Name: Mentality Text 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -45899,7 +45899,7 @@ GameObject:
   - component: {fileID: 1018964624}
   - component: {fileID: 1018964625}
   m_Layer: 5
-  m_Name: Nimbleness Text
+  m_Name: Nimbleness Text 4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -46090,7 +46090,7 @@ GameObject:
   - component: {fileID: 1034652848}
   - component: {fileID: 1034652850}
   m_Layer: 5
-  m_Name: Hope Text
+  m_Name: Hope Text 6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -46800,7 +46800,7 @@ GameObject:
   - component: {fileID: 1078452213}
   - component: {fileID: 1078452215}
   m_Layer: 5
-  m_Name: Physical Power Text
+  m_Name: Physical Power Text 3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -47505,7 +47505,7 @@ GameObject:
   - component: {fileID: 1121534658}
   - component: {fileID: 1121534660}
   m_Layer: 5
-  m_Name: Brilliance Text
+  m_Name: Brilliance Text 5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -48251,6 +48251,7 @@ MonoBehaviour:
   enemies:
   - {fileID: 11400000, guid: 6ae14f763748b4840aec5b2803cf3caf, type: 2}
   - {fileID: 11400000, guid: 6ae14f763748b4840aec5b2803cf3caf, type: 2}
+  Remember: 1
 --- !u!61 &1310940825
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -52277,7 +52278,7 @@ GameObject:
   - component: {fileID: 1947917287}
   - component: {fileID: 1947917289}
   m_Layer: 5
-  m_Name: Vitality Text
+  m_Name: Vitality Text 0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

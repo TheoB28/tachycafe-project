@@ -231,7 +231,7 @@ public class PlayerOverworld : MonoBehaviour
         {
             if(player != playerDataHandler.playerData[0])
             {
-                follower newFollower = Instantiate(followerPrefab);
+                follower newFollower = Instantiate(followerPrefab, transform.position, Quaternion.identity);
                 if(followerList.Count == 0) { newFollower.Target = this.gameObject; }
                 else { newFollower.Target = followerList[followerList.Count - 1].gameObject; }
                 followerList.Add(newFollower);
