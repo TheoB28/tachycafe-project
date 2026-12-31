@@ -41,7 +41,7 @@ public class SceneLoader : MonoBehaviour
             Camera = FindAnyObjectByType<CinemachineCamera>();
             playerDataHandler = FindAnyObjectByType<PlayerDataHandler>();
             FirstLoad = false;
-            playerDataHandler.AddCopmanionsOverworld();
+            playerDataHandler.AddCopmanionsOverworld(); 
         }
 
     }

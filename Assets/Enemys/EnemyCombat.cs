@@ -63,11 +63,8 @@ public class EnemyCombat : MonoBehaviour
         {
             foreach (var effect in CurrentEffects)
             {
-
                 ActualDamage = ActualDamage * effect.DamageResistanceMultiplier;
-
             }
-
         }
         if (PlayerEffects.Count != 0)
         {
@@ -82,31 +79,17 @@ public class EnemyCombat : MonoBehaviour
             case Action.ActionType.damage:
                 HP -= (int)ActualDamage;
                 DamageText ndam = Instantiate(DamageText, transform.position, Quaternion.identity);
-                ndam.bounce(((int)ActualDamage), action.type == Action.ActionType.Heal);
+                ndam.bounce(((int)ActualDamage), action.type);
                 StartCoroutine(blink());
                 break;
             case Action.ActionType.Heal:
                 HP += (action.GetHeal(Player));
                 DamageText nHeal = Instantiate(DamageText, transform.position, Quaternion.identity);
-                nHeal.bounce(action.GetHeal(Player), action.type == Action.ActionType.Heal);
+                nHeal.bounce(action.GetHeal(Player), action.type);
                 break;
         }
 
-
-        if (HP <= 0)
-        {
-
-            HP = 0;
-            CombatHandler.EnemyDeath(this);
-            Destroy(gameObject);
-        }
-
-
-
-        if (HP > MaxHP)
-        {
-            HP = MaxHP;
-        }
+        CheckDeath();
     }
     public void UseAction(Action action, List<Effects> PlayerEffects, EnemyCombat enemyCombat)
     {
@@ -140,13 +123,13 @@ public class EnemyCombat : MonoBehaviour
             case Action.ActionType.damage:
                 HP -= (int)ActualDamage;
                 DamageText ndam = Instantiate(DamageText, transform.position, Quaternion.identity);
-                ndam.bounce(((int)ActualDamage), action.type == Action.ActionType.Heal);
+                ndam.bounce(((int)ActualDamage), action.type);
                 StartCoroutine(blink());
                 break;
             case Action.ActionType.Heal:
                 HP += (action.GetHeal(enemyCombat));
                 DamageText nHeal = Instantiate(DamageText, transform.position, Quaternion.identity);
-                nHeal.bounce(action.GetHeal(enemyCombat), action.type == Action.ActionType.Heal);
+                nHeal.bounce(action.GetHeal(enemyCombat), action.type);
                 break;
         }
 
@@ -165,6 +148,41 @@ public class EnemyCombat : MonoBehaviour
         {
             HP = MaxHP;
         }
+    }
+
+    public void UseItem(Item item)
+    {
+        if (item.Effect != null)
+        {
+            Effects effect = item.Effect;
+            CurrentEffects.Add(effect);
+        }
+
+        float ActualDamage = item.Damage;
+        if (CurrentEffects.Count != 0)
+        {
+            foreach (var effect in CurrentEffects)
+            {
+                ActualDamage = ActualDamage * effect.DamageResistanceMultiplier;
+            }
+        }
+
+        switch (item.type)
+        {
+            case Action.ActionType.damage:
+                HP -= (int)ActualDamage;
+                DamageText ndam = Instantiate(DamageText, transform.position, Quaternion.identity);
+                ndam.bounce(((int)ActualDamage), item.type);
+                StartCoroutine(blink());
+                break;
+            case Action.ActionType.Heal:
+                HP += (item.Heal);
+                DamageText nHeal = Instantiate(DamageText, transform.position, Quaternion.identity);
+                nHeal.bounce(item.Heal, item.type);
+                break;
+        }
+
+        CheckDeath();
     }
 
     public void UseTurn(List<PlayerCombat> players , List<EnemyCombat> enemies)
@@ -333,6 +351,21 @@ public class EnemyCombat : MonoBehaviour
                     ChosenAction = action;
                 }
             }
+        }
+    }
+
+    void CheckDeath()
+    {
+        if (HP <= 0)
+        {
+            HP = 0;
+            CombatHandler.EnemyDeath(this);
+            Destroy(gameObject);
+        }
+
+        if (HP > MaxHP)
+        {
+            HP = MaxHP;
         }
     }
 

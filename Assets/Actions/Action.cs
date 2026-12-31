@@ -4,7 +4,7 @@ using UnityEngine;
 public class Action : ScriptableObject
 {
     public enum PossibleTarget  { self, ally, enemy }
-    public enum ActionType { damage, Heal, buff }
+    public enum ActionType { damage, Heal, FPRegen, buff }
 
     [SerializeField] public ActionType type;
     [SerializeField] public int FPCost;
@@ -44,6 +44,12 @@ public class Action : ScriptableObject
     {
         int Heal = (int)((VitalityScale * Enemy.Vitality) + (MentalityScale * Enemy.Mentality) + (FortitudeScale * Enemy.Fortitude) + (PhysicalStrengthScale * Enemy.PhysicalPower) + (NimblenessScale * Enemy.Nimbleness) + (BrillianceScale * Enemy.Brilliance) + (HopeScale * Enemy.Hope));
         return Heal;
+    }
+
+    public int GetFPRegen(PlayerCombat Player)
+    {
+        int Reg = (int)((VitalityScale * Player.Vitality) + (MentalityScale * Player.Mentality) + (FortitudeScale * Player.Fortitude) + (PhysicalStrengthScale * Player.PhysicalPower) + (NimblenessScale * Player.Nimbleness) + (BrillianceScale * Player.Brilliance) + (HopeScale * Player.Hope));
+        return Reg;
     }
 
 }

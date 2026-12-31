@@ -16,3 +16,9 @@ MonoBehaviour:
   Description: A can of soup from the soup store \nrestores HP
   cost: 10
   sellValue: 5
+  Damage: 0
+  Heal: 10
+  FPRegen: 0
+  Effect: {fileID: 0}
+  target: 1
+  type: 1

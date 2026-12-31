@@ -19,7 +19,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 72fffed0d65b2ac4c905facfa1c15735, type: 2}
   - {fileID: 11400000, guid: 72fffed0d65b2ac4c905facfa1c15735, type: 2}
   HP: 10
-  FP: 22
+  FP: 32
   MaxHP: 10
   MaxFP: 32
   CurrentEffects: []
@@ -29,7 +29,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2111ab665aece6944a365d4b836ff243, type: 2}
   FriendLevel: 0700000000000000
   Level: 25
-  Exp: 100
+  Exp: 120
   ExpToNextLevel: 127
   SkillPoints: 9
   Vitality: 2
@@ -40,16 +40,16 @@ MonoBehaviour:
   Brilliance: 10
   Hope: 0
   inventory:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: a656080a8ec4c6344b6f4a7f9995b6f3, type: 2}
+  - {fileID: 11400000, guid: a656080a8ec4c6344b6f4a7f9995b6f3, type: 2}
+  - {fileID: 11400000, guid: a656080a8ec4c6344b6f4a7f9995b6f3, type: 2}
+  - {fileID: 11400000, guid: a656080a8ec4c6344b6f4a7f9995b6f3, type: 2}
+  - {fileID: 11400000, guid: a656080a8ec4c6344b6f4a7f9995b6f3, type: 2}
+  - {fileID: 11400000, guid: a656080a8ec4c6344b6f4a7f9995b6f3, type: 2}
+  - {fileID: 11400000, guid: a656080a8ec4c6344b6f4a7f9995b6f3, type: 2}
+  - {fileID: 11400000, guid: a656080a8ec4c6344b6f4a7f9995b6f3, type: 2}
+  - {fileID: 11400000, guid: a656080a8ec4c6344b6f4a7f9995b6f3, type: 2}
+  - {fileID: 11400000, guid: a656080a8ec4c6344b6f4a7f9995b6f3, type: 2}
   VitalityScale1To20: 5
   VitalityScale20To40: 4
   VitalityScale40To60: 3

@@ -58,9 +58,9 @@ public class CombatHandler : MonoBehaviour
     [SerializeField] List<Effects> BuffList;
 
     List<GameObject> Everyone = new List<GameObject>(0);
-    int CurrentTargetID, CurrentBuffID;
+    int CurrentTargetID, CurrentBuffID, CurrentItemID;
     public int ExpReward;
-    public bool ChoosingTarget, ChoosingItem, Inspecting, ShowingBuffs;
+    public bool ChoosingTarget, ChoosingItem, Inspecting, ShowingBuffs, UsingItem;
     public bool PlayerTurn;
     public bool Teamworking;
     public bool StopNav;
@@ -101,7 +101,7 @@ public class CombatHandler : MonoBehaviour
     public void OnCancel()
     {
         if (StopNav) { return; }
-        if (ChoosingTarget && Teamworking || ChoosingTarget && Inspecting)
+        if (ChoosingTarget && Teamworking && !UsingItem || ChoosingTarget && Inspecting && !UsingItem)
         {
             FightButton.Select();
             Teamworking = false;
@@ -109,11 +109,18 @@ public class CombatHandler : MonoBehaviour
             Inspecting = false;
             Selector.SetActive(false);
         }
-        else if (ChoosingTarget)
+        else if (ChoosingTarget && !UsingItem)
         {
             action1Button.Select();
             ChoosingTarget = false;
             Selector.SetActive(false);
+        }
+        else if (UsingItem)
+        {
+            ChoosingTarget = false;
+            UsingItem = false;
+            Selector.SetActive(false);
+            eventSystem.SetSelectedGameObject(Items[0].gameObject);
         }
         else
         {
@@ -252,6 +259,14 @@ public class CombatHandler : MonoBehaviour
             eventSystem.SetSelectedGameObject(null);
             Selector.SetActive(true);
         }
+        else if (PlayerTurn && UsingItem) 
+        {
+            ChoosingTarget = true;
+            PlaceSelector();
+            eventSystem.SetSelectedGameObject(null);
+            Selector.SetActive(true);
+            CurrentTargetID = 0;
+        }
     }
 
     public void StartChosing(int ID)
@@ -316,13 +331,32 @@ public class CombatHandler : MonoBehaviour
             if (Everyone[CurrentTargetID].GetComponent<PlayerCombat>()) { ShowStats(Everyone[CurrentTargetID].GetComponent<PlayerCombat>()); }
             if (Everyone[CurrentTargetID].GetComponent<EnemyCombat>()) { ShowStats(Everyone[CurrentTargetID].GetComponent<EnemyCombat>()); }
         }
+
+        if (UsingItem)
+        {
+            switch (players[CurrentCharacterID].inventory[CurrentItemID].target)
+            {
+                case Action.PossibleTarget.enemy:
+                    Selector.transform.position = Enemies[0].transform.position + new Vector3(0, SelectorHeight, 0);
+                    ShowStats(Enemies[0]);
+                    break;
+                case Action.PossibleTarget.ally:
+                    Selector.transform.position = players[0].transform.position + new Vector3(0, SelectorHeight, 0);
+                    ShowStats(players[0]);
+                    break;
+                case Action.PossibleTarget.self:
+                    Selector.transform.position = players[CurrentCharacterID].transform.position + new Vector3(0, SelectorHeight, 0);
+                    ShowStats(players[CurrentCharacterID]);
+                    break;
+            }
+        }
         Selector.SetActive(false);
     }
 
     void submitAction()
     {
         //activates the action
-        if (ChoosingTarget && !Teamworking)
+        if (ChoosingTarget && !Teamworking && !UsingItem)
         {
             switch (players[CurrentCharacterID].Actions[CurrentActionID].Target)
             {
@@ -350,13 +384,28 @@ public class CombatHandler : MonoBehaviour
             StartCoroutine(NextPlayerTurn());
 
         }
+        else if (ChoosingTarget && UsingItem)
+        {
+            switch (players[CurrentCharacterID].inventory[CurrentItemID].target)
+            {
+                case Action.PossibleTarget.enemy:
+                    ActivateItem(Enemies[CurrentTargetID]);
+                    break;
+                case Action.PossibleTarget.ally:
+                    ActivateItem(players[CurrentTargetID]);
+                    break;
+                case Action.PossibleTarget.self:
+                    ActivateItem(players[CurrentCharacterID]);
+                    break;
+            }
+        }
     }
 
     void TargetSelecting(InputValue Input)
     {
 
         //moves the selector and selects the target
-        if (ChoosingTarget && !Teamworking && !Inspecting)
+        if (ChoosingTarget && !Teamworking && !Inspecting && !UsingItem)
         {
             switch (players[CurrentCharacterID].Actions[CurrentActionID].Target)
             {
@@ -444,6 +493,44 @@ public class CombatHandler : MonoBehaviour
             }
 
         }
+        else if (ChoosingTarget && UsingItem)
+        {
+            switch (players[CurrentCharacterID].inventory[CurrentItemID].target)
+            {
+                case Action.PossibleTarget.enemy:
+                    if (Input.Get<Vector2>().x > 0)
+                    {
+                        if (CurrentTargetID >= Enemies.Count - 1) { return; }
+                        Selector.transform.position = Enemies[CurrentTargetID + 1].transform.position + new Vector3(0, SelectorHeight, 0);
+                        CurrentTargetID++;
+                        ShowStats(Enemies[CurrentTargetID]);
+                    }
+                    else if (Input.Get<Vector2>().x < 0)
+                    {
+                        if (CurrentTargetID == 0) { return; }
+                        Selector.transform.position = Enemies[CurrentTargetID - 1].transform.position + new Vector3(0, SelectorHeight, 0);
+                        CurrentTargetID--;
+                        ShowStats(Enemies[CurrentTargetID]);
+                    }
+                    break;
+                case Action.PossibleTarget.ally:
+                    if (Input.Get<Vector2>().x > 0)
+                    {
+                        if (CurrentTargetID == 0) { return; }
+                        Selector.transform.position = players[CurrentTargetID - 1].transform.position + new Vector3(0, SelectorHeight, 0);
+                        CurrentTargetID--;
+                        ShowStats(players[CurrentTargetID]);
+                    }
+                    else if (Input.Get<Vector2>().x < 0)
+                    {
+                        if (CurrentTargetID >= players.Count - 1) { return; }
+                        Selector.transform.position = players[CurrentTargetID + 1].transform.position + new Vector3(0, SelectorHeight, 0);
+                        CurrentTargetID++;
+                        ShowStats(players[CurrentTargetID]);
+                    }
+                    break;
+            }
+        }
     }
 
     void ShowStats(EnemyCombat enemy)
@@ -484,14 +571,13 @@ public class CombatHandler : MonoBehaviour
         }
     }
 
-
-    public void ActivateAction(EnemyCombat Targget)
+    public void ActivateAction(EnemyCombat Tarrget)
     {
         //activats the action on the chosen enemy
-        Targget.UseAction(players[CurrentCharacterID].Actions[CurrentActionID], players[CurrentCharacterID].CurrentEffects, players[CurrentCharacterID]);
+        Tarrget.UseAction(players[CurrentCharacterID].Actions[CurrentActionID], players[CurrentCharacterID].CurrentEffects, players[CurrentCharacterID]);
         ChoosingTarget = false;
         players[CurrentCharacterID].UseFP(players[CurrentCharacterID].Actions[CurrentActionID].FPCost);
-        combatLog(players[CurrentCharacterID].name + " uses " + players[CurrentCharacterID].Actions[CurrentActionID].name + " on " + players[CurrentCharacterID].name);
+        combatLog(players[CurrentCharacterID].name + " uses " + players[CurrentCharacterID].Actions[CurrentActionID].name + " on " + Tarrget.name);
         StartCoroutine(NextPlayerTurn());
     }
 
@@ -508,9 +594,41 @@ public class CombatHandler : MonoBehaviour
         }
         ChoosingTarget = false;
         players[CurrentCharacterID].UseFP(players[CurrentCharacterID].Actions[CurrentActionID].FPCost);
-        combatLog(players[CurrentCharacterID].name + " uses " + players[CurrentCharacterID].Actions[CurrentActionID].name + " on " + players[CurrentCharacterID].name);
+        combatLog(players[CurrentCharacterID].name + " uses " + players[CurrentCharacterID].Actions[CurrentActionID].name + " on " + Tarrget.name);
         StartCoroutine(NextPlayerTurn());
+    }
 
+    public void ActivateItem(EnemyCombat Tarrget)
+    {
+        //activats the action on the chosen enemy
+        Tarrget.UseItem(players[CurrentCharacterID].inventory[CurrentItemID]);
+        ChoosingTarget = false;
+        UsingItem = false;
+        combatLog(players[CurrentCharacterID].name + " uses " + players[CurrentCharacterID].inventory[CurrentItemID].name + " on " + Tarrget.name);
+
+        players[CurrentCharacterID].inventory[CurrentItemID] = null;
+
+        StartCoroutine(NextPlayerTurn());
+    }
+
+    public void ActivateItem(PlayerCombat Tarrget)
+    {
+        //activats the action on the chosen ally/self
+        if (players[CurrentCharacterID].inventory[CurrentItemID].target == Action.PossibleTarget.self && players[CurrentCharacterID].gameObject == Tarrget.gameObject)
+        {
+            Tarrget.UseItem(players[CurrentCharacterID].inventory[CurrentItemID]);
+        }
+        else if (players[CurrentCharacterID].inventory[CurrentItemID].target == Action.PossibleTarget.ally)
+        {
+            Tarrget.UseItem(players[CurrentCharacterID].inventory[CurrentItemID]);
+        }
+        ChoosingTarget = false;
+        UsingItem = false;
+
+        players[CurrentCharacterID].inventory[CurrentItemID] = null;
+
+        combatLog(players[CurrentCharacterID].name + " uses " + players[CurrentCharacterID].inventory[CurrentItemID].name + " on " + Tarrget.name);
+        StartCoroutine(NextPlayerTurn());
     }
 
     public void ItemSelect(int ID)
@@ -529,7 +647,9 @@ public class CombatHandler : MonoBehaviour
     {
         if (players[CurrentCharacterID].inventory[ID] != null)
         {
-            Debug.Log("code type shit");
+            CurrentItemID = ID;
+            UsingItem = true;
+            StartChosing();
         } 
     }
 

@@ -997,6 +997,22 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+  - eventID: 15
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1850517739}
+          m_TargetAssemblyTypeName: CombatHandler, Assembly-CSharp
+          m_MethodName: UseItem
+          m_Mode: 3
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 1
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &427064535
 GameObject:
   m_ObjectHideFlags: 0
@@ -1420,6 +1436,7 @@ MonoBehaviour:
   playerCombat: []
   Quests: []
   CompletedQuests: []
+  RespawnPos: {x: 0, y: 0}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -1774,6 +1791,22 @@ MonoBehaviour:
         - m_Target: {fileID: 1850517739}
           m_TargetAssemblyTypeName: CombatHandler, Assembly-CSharp
           m_MethodName: ItemSelect
+          m_Mode: 3
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 7
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - eventID: 15
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1850517739}
+          m_TargetAssemblyTypeName: CombatHandler, Assembly-CSharp
+          m_MethodName: UseItem
           m_Mode: 3
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -3023,6 +3056,22 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+  - eventID: 15
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1850517739}
+          m_TargetAssemblyTypeName: CombatHandler, Assembly-CSharp
+          m_MethodName: UseItem
+          m_Mode: 3
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 2
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &816375098
 GameObject:
   m_ObjectHideFlags: 0
@@ -3593,6 +3642,22 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+  - eventID: 15
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1850517739}
+          m_TargetAssemblyTypeName: CombatHandler, Assembly-CSharp
+          m_MethodName: UseItem
+          m_Mode: 3
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 4
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &956884114
 GameObject:
   m_ObjectHideFlags: 0
@@ -4089,6 +4154,22 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+  - eventID: 15
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1850517739}
+          m_TargetAssemblyTypeName: CombatHandler, Assembly-CSharp
+          m_MethodName: UseItem
+          m_Mode: 3
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &1018894776
 GameObject:
   m_ObjectHideFlags: 0
@@ -4479,6 +4560,22 @@ MonoBehaviour:
         - m_Target: {fileID: 1850517739}
           m_TargetAssemblyTypeName: CombatHandler, Assembly-CSharp
           m_MethodName: ItemSelect
+          m_Mode: 3
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 5
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - eventID: 15
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1850517739}
+          m_TargetAssemblyTypeName: CombatHandler, Assembly-CSharp
+          m_MethodName: UseItem
           m_Mode: 3
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -5305,6 +5402,22 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+  - eventID: 15
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1850517739}
+          m_TargetAssemblyTypeName: CombatHandler, Assembly-CSharp
+          m_MethodName: UseItem
+          m_Mode: 3
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 8
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &1535020078
 GameObject:
   m_ObjectHideFlags: 0
@@ -6065,6 +6178,22 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+  - eventID: 15
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1850517739}
+          m_TargetAssemblyTypeName: CombatHandler, Assembly-CSharp
+          m_MethodName: UseItem
+          m_Mode: 3
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 9
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &1679105419
 GameObject:
   m_ObjectHideFlags: 0
@@ -6415,6 +6544,22 @@ MonoBehaviour:
         - m_Target: {fileID: 1850517739}
           m_TargetAssemblyTypeName: CombatHandler, Assembly-CSharp
           m_MethodName: ItemSelect
+          m_Mode: 3
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 6
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - eventID: 15
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1850517739}
+          m_TargetAssemblyTypeName: CombatHandler, Assembly-CSharp
+          m_MethodName: UseItem
           m_Mode: 3
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -7030,9 +7175,6 @@ MonoBehaviour:
   ItemDescription: {fileID: 1018894778}
   DescriptionTab: {fileID: 1143165850}
   DescriptionText: {fileID: 346827341}
-  BuffTab: {fileID: 705791889}
-  BuffText: {fileID: 1339861182}
-  BuffList: []
   players:
   - {fileID: 0}
   - {fileID: 0}
@@ -7041,6 +7183,7 @@ MonoBehaviour:
   OutlineMaterial: {fileID: 2100000, guid: 3aeb2589311ab6f408ed8d177a7d051e, type: 2}
   DefaultMaterial: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
   toutched: {fileID: 11400000, guid: d42898b90e48bb7408380209b2b87326, type: 2}
+  PlayersAlive: 0
   Enemies:
   - {fileID: 1535020081}
   - {fileID: 609077758}
@@ -7052,10 +7195,14 @@ MonoBehaviour:
   SelectorHeight: 1.5
   HPText: {fileID: 2102350962}
   FPText: {fileID: 2024740632}
+  BuffTab: {fileID: 705791889}
+  BuffText: {fileID: 1339861182}
+  BuffList: []
   ExpReward: 0
   ChoosingTarget: 0
   ChoosingItem: 0
   Inspecting: 0
+  ShowingBuffs: 0
   PlayerTurn: 0
   Teamworking: 0
   StopNav: 0
@@ -7649,6 +7796,22 @@ MonoBehaviour:
         - m_Target: {fileID: 1850517739}
           m_TargetAssemblyTypeName: CombatHandler, Assembly-CSharp
           m_MethodName: ItemSelect
+          m_Mode: 3
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 3
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - eventID: 15
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1850517739}
+          m_TargetAssemblyTypeName: CombatHandler, Assembly-CSharp
+          m_MethodName: UseItem
           m_Mode: 3
           m_Arguments:
             m_ObjectArgument: {fileID: 0}

@@ -92,27 +92,18 @@ public class PlayerCombat : MonoBehaviour
             case Action.ActionType.damage:
                 HP -= (int)ActualDamage;
                 DamageText ndam = Instantiate(DamageText, transform.position, Quaternion.identity);
-                ndam.bounce(((int)ActualDamage), action.type == Action.ActionType.Heal);
+                ndam.bounce(((int)ActualDamage), action.type);
                 StartCoroutine(blink());
                 break;
             case Action.ActionType.Heal:
                 Heal(action.GetHeal(enemy));
                 DamageText nHeal = Instantiate(DamageText, transform.position, Quaternion.identity);
-                nHeal.bounce(action.GetHeal(enemy), action.type == Action.ActionType.Heal);
+                nHeal.bounce(action.GetHeal(enemy), action.type);
                 break;
         }
 
-
         //hurts the player and clamps the health
-        if (HP <= 0)
-        {
-            HP = 0;
-            IsDead = true;
-            CombatHandler combatHandler = FindAnyObjectByType<CombatHandler>();
-            combatHandler?.PlayerDeath();
-        }
-
-
+        CheckDeath();
     }
 
     public void UseAction(Action action, List<Effects> UsersEffects, PlayerCombat Player)
@@ -151,15 +142,66 @@ public class PlayerCombat : MonoBehaviour
             case Action.ActionType.damage:
                 HP -= (int)ActualDamage;
                 DamageText ndam = Instantiate(DamageText, transform.position, Quaternion.identity);
-                ndam.bounce(((int)ActualDamage), action.type == Action.ActionType.Heal);
+                ndam.bounce(((int)ActualDamage), action.type);
                 StartCoroutine(blink());
                 break;
             case Action.ActionType.Heal:
                 Heal(action.GetHeal(Player));
                 DamageText nHeal = Instantiate(DamageText, transform.position, Quaternion.identity);
-                nHeal.bounce(action.GetHeal(Player), action.type == Action.ActionType.Heal);
+                nHeal.bounce(action.GetHeal(Player), action.type);
+                break;
+            case Action.ActionType.FPRegen:
+                FP += action.GetFPRegen(Player);
+                DamageText nReg = Instantiate(DamageText, transform.position, Quaternion.identity);
+                nReg.bounce(action.GetFPRegen(Player), action.type);
                 break;
         }
+
+        CheckDeath();
+    }
+
+    public void UseItem(Item item)
+    {
+        if (item.Effect != null)
+        {
+            Effects effect = ScriptableObject.CreateInstance<Effects>();
+            effect.copyFrom(item.Effect);
+            CurrentEffects.Add(effect);
+        }
+
+        UpdateEffects();
+
+        float ActualDamage = item.Damage;
+        if (CurrentEffects.Count != 0)
+        {
+            foreach (var effect in CurrentEffects)
+            {
+                ActualDamage = ActualDamage * effect.DamageResistanceMultiplier * effect.DamageMultiplier;
+
+            }
+        }
+
+        switch (item.type)
+        {
+            case Action.ActionType.damage:
+                HP -= (int)ActualDamage;
+                DamageText ndam = Instantiate(DamageText, transform.position, Quaternion.identity);
+                ndam.bounce(((int)ActualDamage), item.type);
+                StartCoroutine(blink());
+                break;
+            case Action.ActionType.Heal:
+                Heal(item.Heal);
+                DamageText nHeal = Instantiate(DamageText, transform.position, Quaternion.identity);
+                nHeal.bounce(item.Heal, item.type);
+                break;
+            case Action.ActionType.FPRegen:
+                FP += item.FPRegen;
+                DamageText nReg = Instantiate(DamageText, transform.position, Quaternion.identity);
+                nReg.bounce(item.FPRegen, item.type);
+                break;
+        }
+        
+        CheckDeath();
     }
 
     public void UseFP(int amount)
@@ -206,6 +248,16 @@ public class PlayerCombat : MonoBehaviour
         }
     }
 
+    void CheckDeath()
+    {
+        if (HP <= 0)
+        {
+            HP = 0;
+            IsDead = true;
+            CombatHandler combatHandler = FindAnyObjectByType<CombatHandler>();
+            combatHandler?.PlayerDeath();
+        }
+    }
 
     IEnumerator blink()
     {
