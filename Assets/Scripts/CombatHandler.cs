@@ -8,6 +8,7 @@ using UnityEngine.UI;
 
 public class CombatHandler : MonoBehaviour
 {
+    public enum State { None, ChoosingTarget, ChoosingItem, Inspecting,  UsingItem, Teamworking }
 
     [Header("UI")]
     [SerializeField] TextMeshProUGUI PlayerNameText;
@@ -57,12 +58,12 @@ public class CombatHandler : MonoBehaviour
     [SerializeField] TextMeshProUGUI BuffText;
     [SerializeField] List<Effects> BuffList;
 
+    public State state;
+
     List<GameObject> Everyone = new List<GameObject>(0);
     int CurrentTargetID, CurrentBuffID, CurrentItemID;
     public int ExpReward;
-    public bool ChoosingTarget, ChoosingItem, Inspecting, ShowingBuffs, UsingItem;
-    public bool PlayerTurn;
-    public bool Teamworking;
+    public bool ShowingBuffs, PlayerTurn;
     public bool StopNav;
     bool HasWon;
 
@@ -101,34 +102,37 @@ public class CombatHandler : MonoBehaviour
     public void OnCancel()
     {
         if (StopNav) { return; }
-        if (ChoosingTarget && Teamworking && !UsingItem || ChoosingTarget && Inspecting && !UsingItem)
+
+        switch (state)
         {
-            FightButton.Select();
-            Teamworking = false;
-            ChoosingTarget = false;
-            Inspecting = false;
-            Selector.SetActive(false);
-        }
-        else if (ChoosingTarget && !UsingItem)
-        {
-            action1Button.Select();
-            ChoosingTarget = false;
-            Selector.SetActive(false);
-        }
-        else if (UsingItem)
-        {
-            ChoosingTarget = false;
-            UsingItem = false;
-            Selector.SetActive(false);
-            eventSystem.SetSelectedGameObject(Items[0].gameObject);
-        }
-        else
-        {
-            FightButton.Select();
-            FightTab.SetActive(false);
-            DescriptionTab.SetActive(false);
-            ItemsTab.SetActive(false);
-            Selector.SetActive(false);
+            case State.Inspecting:
+                FightButton.Select();
+                Selector.SetActive(false);
+                state = State.None;
+                break;
+            case State.Teamworking:
+                FightButton.Select();
+                Selector.SetActive(false);
+                state = State.None;
+                break;
+            case State.ChoosingTarget:
+                action1Button.Select();
+                Selector.SetActive(false);
+                state = State.None;
+                break;
+            case State.UsingItem:
+                Selector.SetActive(false);
+                eventSystem.SetSelectedGameObject(Items[0].gameObject);
+                state = State.ChoosingItem;
+                break;
+            case State.None:
+                FightButton.Select();
+                FightTab.SetActive(false);
+                DescriptionTab.SetActive(false);
+                ItemsTab.SetActive(false);
+                Selector.SetActive(false);
+                break;
+
         }
     }
 
@@ -142,7 +146,7 @@ public class CombatHandler : MonoBehaviour
 
     public void Teamwork()
     {
-        Teamworking = true;
+        state = State.Teamworking;
         StartChosing();
     }
 
@@ -151,7 +155,7 @@ public class CombatHandler : MonoBehaviour
         FightTab.SetActive(false);
         DescriptionTab.SetActive(false);
         ItemsTab.SetActive(true);
-        ChoosingItem = true;
+        state = State.ChoosingItem;
         eventSystem.SetSelectedGameObject(Items[0].gameObject);
         int i = 0;
         foreach(Item item in players[CurrentCharacterID].inventory)
@@ -252,16 +256,14 @@ public class CombatHandler : MonoBehaviour
     public void StartChosing()
     {
         //starts the choosing off targets
-        if (PlayerTurn && Teamworking)
+        if (PlayerTurn && state == State.Teamworking)
         {
-            ChoosingTarget = true;
             PlaceSelector();
             eventSystem.SetSelectedGameObject(null);
             Selector.SetActive(true);
         }
-        else if (PlayerTurn && UsingItem) 
+        else if (PlayerTurn && state == State.UsingItem) 
         {
-            ChoosingTarget = true;
             PlaceSelector();
             eventSystem.SetSelectedGameObject(null);
             Selector.SetActive(true);
@@ -275,7 +277,7 @@ public class CombatHandler : MonoBehaviour
         if (PlayerTurn && players[CurrentCharacterID].FP >= players[CurrentCharacterID].Actions[ID].FPCost)
         {
             CurrentActionID = ID;
-            ChoosingTarget = true;
+            state = State.ChoosingTarget;
             PlaceSelector();
             eventSystem.SetSelectedGameObject(null);
             Selector.SetActive(true);
@@ -285,8 +287,7 @@ public class CombatHandler : MonoBehaviour
 
     public void StartInspection()
     {
-        ChoosingTarget = true;
-        Inspecting = true;
+        state = State.Inspecting;
         Everyone.Clear();
         foreach(PlayerCombat player in players)
         {
@@ -320,43 +321,43 @@ public class CombatHandler : MonoBehaviour
                 break;
         }
         //activetes diffirently depending on action
-        if (Teamworking) 
-        { 
-            Selector.transform.position = players[0].transform.position + new Vector3(0, SelectorHeight, 0);
-            ShowStats(players[0]);
-        }
-        if (Inspecting) 
-        { 
-            Selector.transform.position = Everyone[0].transform.position + new Vector3(0, SelectorHeight, 0);
-            if (Everyone[CurrentTargetID].GetComponent<PlayerCombat>()) { ShowStats(Everyone[CurrentTargetID].GetComponent<PlayerCombat>()); }
-            if (Everyone[CurrentTargetID].GetComponent<EnemyCombat>()) { ShowStats(Everyone[CurrentTargetID].GetComponent<EnemyCombat>()); }
+        switch (state)
+        {
+            case State.Teamworking:
+                Selector.transform.position = players[0].transform.position + new Vector3(0, SelectorHeight, 0);
+                ShowStats(players[0]);
+                break;
+            case State.Inspecting:
+                Selector.transform.position = Everyone[0].transform.position + new Vector3(0, SelectorHeight, 0);
+                if (Everyone[CurrentTargetID].GetComponent<PlayerCombat>()) { ShowStats(Everyone[CurrentTargetID].GetComponent<PlayerCombat>()); }
+                if (Everyone[CurrentTargetID].GetComponent<EnemyCombat>()) { ShowStats(Everyone[CurrentTargetID].GetComponent<EnemyCombat>()); }
+                break;
+            case State.UsingItem:
+                switch (players[CurrentCharacterID].inventory[CurrentItemID].target)
+                {
+                    case Action.PossibleTarget.enemy:
+                        Selector.transform.position = Enemies[0].transform.position + new Vector3(0, SelectorHeight, 0);
+                        ShowStats(Enemies[0]);
+                        break;
+                    case Action.PossibleTarget.ally:
+                        Selector.transform.position = players[0].transform.position + new Vector3(0, SelectorHeight, 0);
+                        ShowStats(players[0]);
+                        break;
+                    case Action.PossibleTarget.self:
+                        Selector.transform.position = players[CurrentCharacterID].transform.position + new Vector3(0, SelectorHeight, 0);
+                        ShowStats(players[CurrentCharacterID]);
+                        break;
+                }
+                break;
         }
 
-        if (UsingItem)
-        {
-            switch (players[CurrentCharacterID].inventory[CurrentItemID].target)
-            {
-                case Action.PossibleTarget.enemy:
-                    Selector.transform.position = Enemies[0].transform.position + new Vector3(0, SelectorHeight, 0);
-                    ShowStats(Enemies[0]);
-                    break;
-                case Action.PossibleTarget.ally:
-                    Selector.transform.position = players[0].transform.position + new Vector3(0, SelectorHeight, 0);
-                    ShowStats(players[0]);
-                    break;
-                case Action.PossibleTarget.self:
-                    Selector.transform.position = players[CurrentCharacterID].transform.position + new Vector3(0, SelectorHeight, 0);
-                    ShowStats(players[CurrentCharacterID]);
-                    break;
-            }
-        }
         Selector.SetActive(false);
     }
 
     void submitAction()
     {
         //activates the action
-        if (ChoosingTarget && !Teamworking && !UsingItem)
+        if (state == State.ChoosingTarget)
         {
             switch (players[CurrentCharacterID].Actions[CurrentActionID].Target)
             {
@@ -371,20 +372,19 @@ public class CombatHandler : MonoBehaviour
                     break;
             }
         }
-        else if (ChoosingTarget && Teamworking)
+        else if (state == State.Teamworking)
         {
             if (CurrentTargetID == CurrentCharacterID) { return; }
             players[CurrentTargetID].Heal(players[CurrentCharacterID].FriendLevel[CurrentTargetID]);
             Effects effect = ScriptableObject.CreateInstance<Effects>();
             effect.copyFrom(toutched);
             players[CurrentTargetID].CurrentEffects.Add(effect);
-            ChoosingTarget = false;
-            Teamworking = false;
+            state = State.None;
             combatLog(players[CurrentCharacterID].name + " hugs " + players[CurrentTargetID].name);
             StartCoroutine(NextPlayerTurn());
 
         }
-        else if (ChoosingTarget && UsingItem)
+        else if (state == State.UsingItem)
         {
             switch (players[CurrentCharacterID].inventory[CurrentItemID].target)
             {
@@ -405,7 +405,7 @@ public class CombatHandler : MonoBehaviour
     {
 
         //moves the selector and selects the target
-        if (ChoosingTarget && !Teamworking && !Inspecting && !UsingItem)
+        if (state == State.ChoosingTarget)
         {
             switch (players[CurrentCharacterID].Actions[CurrentActionID].Target)
             {
@@ -443,7 +443,7 @@ public class CombatHandler : MonoBehaviour
                     break;
             }
         }
-        else if (ChoosingTarget && Teamworking)
+        else if (state == State.Teamworking)
         {
             if (Input.Get<Vector2>().x > 0)
             {
@@ -460,7 +460,7 @@ public class CombatHandler : MonoBehaviour
                 ShowStats(players[CurrentTargetID]);
             }
         }
-        else if (ChoosingTarget && Inspecting)
+        else if (state == State.Inspecting)
         {
             CurrentBuffID = 0;
             if (Input.Get<Vector2>().x > 0)
@@ -493,7 +493,7 @@ public class CombatHandler : MonoBehaviour
             }
 
         }
-        else if (ChoosingTarget && UsingItem)
+        else if (state == State.UsingItem)
         {
             switch (players[CurrentCharacterID].inventory[CurrentItemID].target)
             {
@@ -575,7 +575,7 @@ public class CombatHandler : MonoBehaviour
     {
         //activats the action on the chosen enemy
         Tarrget.UseAction(players[CurrentCharacterID].Actions[CurrentActionID], players[CurrentCharacterID].CurrentEffects, players[CurrentCharacterID]);
-        ChoosingTarget = false;
+        state = State.None;
         players[CurrentCharacterID].UseFP(players[CurrentCharacterID].Actions[CurrentActionID].FPCost);
         combatLog(players[CurrentCharacterID].name + " uses " + players[CurrentCharacterID].Actions[CurrentActionID].name + " on " + Tarrget.name);
         StartCoroutine(NextPlayerTurn());
@@ -592,7 +592,7 @@ public class CombatHandler : MonoBehaviour
         {
             Tarrget.UseAction(players[CurrentCharacterID].Actions[CurrentActionID], players[CurrentCharacterID].CurrentEffects, players[CurrentCharacterID]);
         }
-        ChoosingTarget = false;
+        state = State.None;
         players[CurrentCharacterID].UseFP(players[CurrentCharacterID].Actions[CurrentActionID].FPCost);
         combatLog(players[CurrentCharacterID].name + " uses " + players[CurrentCharacterID].Actions[CurrentActionID].name + " on " + Tarrget.name);
         StartCoroutine(NextPlayerTurn());
@@ -602,8 +602,7 @@ public class CombatHandler : MonoBehaviour
     {
         //activats the action on the chosen enemy
         Tarrget.UseItem(players[CurrentCharacterID].inventory[CurrentItemID]);
-        ChoosingTarget = false;
-        UsingItem = false;
+        state = State.None;
         combatLog(players[CurrentCharacterID].name + " uses " + players[CurrentCharacterID].inventory[CurrentItemID].name + " on " + Tarrget.name);
 
         players[CurrentCharacterID].inventory[CurrentItemID] = null;
@@ -622,8 +621,7 @@ public class CombatHandler : MonoBehaviour
         {
             Tarrget.UseItem(players[CurrentCharacterID].inventory[CurrentItemID]);
         }
-        ChoosingTarget = false;
-        UsingItem = false;
+        state = State.None;
 
         players[CurrentCharacterID].inventory[CurrentItemID] = null;
 
@@ -648,7 +646,7 @@ public class CombatHandler : MonoBehaviour
         if (players[CurrentCharacterID].inventory[ID] != null)
         {
             CurrentItemID = ID;
-            UsingItem = true;
+            state = State.UsingItem;
             StartChosing();
         } 
     }
